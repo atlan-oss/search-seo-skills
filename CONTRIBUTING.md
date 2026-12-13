@@ -1,6 +1,6 @@
 # Contributing
 
-Add a skill as a folder under `skills/` with a `SKILL.md` starting from [template/SKILL.md](template/SKILL.md).
+Add a skill as a folder under `skills/` with a `SKILL.md` starting from [template/SKILL.template.md](template/SKILL.template.md).
 
 ## Checklist (CI enforces this)
 
