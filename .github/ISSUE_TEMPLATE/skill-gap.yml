@@ -1,5 +1,5 @@
 name: Skill Gap or Rule Bug
-description: Report a missing SEO workflow, inaccurate Search Console rule, or telemetry concern
+description: Report a missing SEO workflow, inaccurate Search Console rule
 title: "[skill-gap]: "
 labels: ["skill-improvement"]
 body:

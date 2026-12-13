@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.3 (2026-12-13)
+## 0.1.4 (2026-12-13)
+
+- Focused plugin descriptions and documentation on analytical outcomes.
+
+## 0.1.4 (2026-12-13)
 
 - Added 512x512 `.claude-plugin/icon.png` and set `icon` in `.claude-plugin/plugin.json` for Claude Directory listing.
 
@@ -14,7 +18,7 @@
 
 ## 0.1.0 (2026-12-13)
 
-- Initial release with 9 telemetry-backed Google Search Console SEO skills:
+- Initial release with 9 Google Search Console SEO skills:
   `settled-window-and-deltas`, `striking-distance-and-ctr-bleed`,
   `branded-vs-nonbranded-split`, `keyword-cannibalization-audit`,
   `migration-outage-and-decay`, `page-copy-and-h1-alignment`,
