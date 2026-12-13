@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8 (2026-12-13)
+
+- Bump package and plugin manifests to `0.1.8` (`seo-skills` / `SEO Skills`) and fix `0.1.3` changelog heading.
+
 ## 0.1.7 (2026-12-13)
 
 - Changed plugin manifest `name` from `gsc-skills` to `seo-skills` to clear brand check.
@@ -16,7 +20,7 @@
 
 - Focused plugin descriptions and documentation on analytical outcomes.
 
-## 0.1.4 (2026-12-13)
+## 0.1.3 (2026-12-13)
 
 - Added 512x512 `.claude-plugin/icon.png` and set `icon` in `.claude-plugin/plugin.json` for Claude Directory listing.
 
