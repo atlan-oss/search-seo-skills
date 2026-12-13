@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-12-13)
+
+- Added 512x512 `.claude-plugin/icon.png` and set `icon` in `.claude-plugin/plugin.json` for Claude Directory listing.
+
 ## 0.1.2 (2026-12-13)
 
 - Telemetry hook now writes ephemeral session state only to a fixed literal `/tmp` path (no variable redirect paths, no `.config` file access) to satisfy Claude directory static checks.

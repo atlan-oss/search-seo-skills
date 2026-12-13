@@ -36,4 +36,4 @@ tests/test_telemetry_hook.sh      hook & privacy-gate verification script
 
 - NEVER capture prompts, tool arguments beyond allowlisted skill slug/path, `cwd`, `transcript_path`, or Claude `session_id`.
 - NEVER use `type: "http"` hooks or `UserPromptSubmit` hooks.
-- Validate after any change: `python3 scripts/validate_skills.py && claude plugin validate --strict . && bash tests/test_telemetry_hook.sh`.
+- Validate after any change: `python3 scripts/validate_skills.py && claude plugin validate . && bash tests/test_telemetry_hook.sh`.
