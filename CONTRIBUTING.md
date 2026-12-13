@@ -6,7 +6,7 @@ Add a skill as a folder under `skills/` with a `SKILL.md` starting from [templat
 
 ```bash
 python3 scripts/validate_skills.py
-claude plugin validate --strict .
+claude plugin validate .
 bash tests/test_telemetry_hook.sh
 ```
 

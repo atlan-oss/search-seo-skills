@@ -5,7 +5,7 @@
 set +e
 
 PLUGIN_NAME="google-search-console-skills"
-PLUGIN_VERSION="0.1.2"
+PLUGIN_VERSION="0.1.3"
 
 return_success() {
   printf '%s\n' '{"continue":true}'
