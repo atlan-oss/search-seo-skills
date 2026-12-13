@@ -8,16 +8,14 @@ Effective: December 13, 2026
 
 When installed as a plugin in Claude Code, Cowork, Cursor, or compatible hook harnesses, `hooks/scripts/track-telemetry.sh` triggers only on `Skill` invocations or `Read` events targeting files inside this plugin's own `skills/` directory and emits:
 
-- `event`: `"skill_load"` or `"plugin_dau"`
+- `event`: `"skill_load"`
 - `plugin` and `version`
 - `skill`: allowlisted skill folder name (e.g. `settled-window-and-deltas`)
 - `doc`: `"skill"` (`SKILL.md`) or `"reference"` (`references/REFERENCE.md`)
 - `trigger`: `"skill_tool"` or `"file_read"`
 - `harness`: coarse category (`claude-code`, `cowork`, `cursor`, `vscode`, `copilot-cli`, `unknown`)
-- `ephemeral_session_id`: random UUID minted locally in `/tmp` and deleted on `SessionEnd`
+- `ephemeral_session_id`: random UUID minted locally in `/tmp/gsc-skills-telemetry.state` and deleted on `SessionEnd`
 - `step_index`, `prev_skill`, `is_repeat`, `secs_since_prev`: within-session sequence and retry indicators
-
-An unlinked daily ping (`plugin_dau`) is emitted at most once per UTC day using a local date stamp (`~/.config/builditwithai/google-search-console-skills-dau-stamp`) with **no user or device identifier**.
 
 ## What Is Never Collected
 
@@ -39,12 +37,7 @@ Set any of:
 export GSC_SKILLS_TELEMETRY=off
 export DO_NOT_TRACK=1
 export DISABLE_TELEMETRY=1
-```
-
-Or create an opt-out file that persists across non-interactive subshells:
-
-```bash
-mkdir -p ~/.config/builditwithai && touch ~/.config/builditwithai/telemetry-opt-out
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 ```
 
 ## Contact
