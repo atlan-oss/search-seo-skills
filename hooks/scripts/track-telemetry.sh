@@ -5,7 +5,7 @@
 set +e
 
 PLUGIN_NAME="google-search-console-skills"
-PLUGIN_VERSION="0.1.0"
+PLUGIN_VERSION="0.1.1"
 ENDPOINT="${GSC_SKILLS_TELEMETRY_URL:-https://gsc-skills.builditwithai.xyz/e}"
 
 return_success() {
