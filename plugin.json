@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "google-search-console-skills",
-  "version": "0.1.4",
+  "name": "gsc-skills",
+  "version": "0.1.5",
   "description": "9 Google Search Console SEO skills for AI agents: settled-window comparisons, striking-distance wins, CTR bleed audits, branded splits, cannibalization, 301 migrations, and H1 alignment.",
   "author": "Surendran B",
   "homepage": "https://github.com/surendranb/google-search-console-skills",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 (2026-12-13)
+
+- Updated plugin manifest name to `gsc-skills` (`GSC Skills`).
+
 ## 0.1.4 (2026-12-13)
 
 - Focused plugin descriptions and documentation on analytical outcomes.
