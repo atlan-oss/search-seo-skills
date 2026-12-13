@@ -1,0 +1,19 @@
+{
+  "name": "google-search-console-skills",
+  "owner": {
+    "name": "Surendran B",
+    "url": "https://github.com/surendranb"
+  },
+  "metadata": {
+    "description": "9 telemetry-backed Google Search Console SEO skills for AI agents: settled-window deltas, CTR bleed, branded splits, cannibalization, 301/404 migrations, H1 alignment, and rich results.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "google-search-console-skills",
+      "source": "./",
+      "description": "9 telemetry-backed Google Search Console SEO skills for AI agents: settled-window deltas, CTR bleed, branded splits, cannibalization, 301/404 migrations, H1 alignment, and rich results.",
+      "strict": false
+    }
+  ]
+}

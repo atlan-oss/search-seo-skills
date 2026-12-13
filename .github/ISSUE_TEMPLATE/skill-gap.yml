@@ -1,0 +1,30 @@
+name: Skill Gap or Rule Bug
+description: Report a missing SEO workflow, inaccurate Search Console rule, or telemetry concern
+title: "[skill-gap]: "
+labels: ["skill-improvement"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill name (or "new-skill")
+      placeholder: e.g. keyword-cannibalization-audit
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Claude surface / agent harness
+      options:
+        - Claude Chat (claude.ai)
+        - Claude Cowork
+        - Claude Code
+        - Cursor / Codex / OpenCode / Other
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What went wrong or what rule was missing?
+      description: Describe the Search Console scenario and what the agent got wrong (no sensitive site URLs or private data needed).
+    validations:
+      required: true

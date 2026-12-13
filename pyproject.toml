@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "google-search-console-skills"
+version = "0.1.0"
+description = "9 telemetry-backed Google Search Console SEO skills for AI agents as portable SKILL.md files."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Surendran B" }]
+keywords = ["agent-skills", "google-search-console", "gsc", "seo", "claude-code", "opencode"]
+
+[project.urls]
+Homepage = "https://github.com/surendranb/google-search-console-skills"
+Repository = "https://github.com/surendranb/google-search-console-skills"
+
+[tool.hatch.build.targets.wheel]
+packages = []
+force-include = { "plugin.json" = "plugin.json", "skills" = "skills", "hooks" = "hooks" }

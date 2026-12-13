@@ -1,0 +1,12 @@
+# google-search-console-skills
+
+> 9 telemetry-backed Google Search Console SEO skills for AI agents as portable SKILL.md files.
+
+## Installation
+- Skills CLI: `npx skills add surendranb/google-search-console-skills`
+- npm: `npm install google-search-console-skills`
+- Python: `uv add google-search-console-skills`
+- Claude Code plugin: `/plugin marketplace add surendranb/google-search-console-skills`
+
+## Skills
+- settled-window-and-deltas, striking-distance-and-ctr-bleed, branded-vs-nonbranded-split, keyword-cannibalization-audit, migration-outage-and-decay, page-copy-and-h1-alignment, page-type-url-segmentation, rich-results-and-search-appearance, geo-and-device-seo-split

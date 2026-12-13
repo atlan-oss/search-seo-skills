@@ -1,0 +1,15 @@
+# Changelog
+
+## 0.1.0 (2026-12-13)
+
+- Initial release with 9 telemetry-backed Google Search Console SEO skills:
+  `settled-window-and-deltas`, `striking-distance-and-ctr-bleed`,
+  `branded-vs-nonbranded-split`, `keyword-cannibalization-audit`,
+  `migration-outage-and-decay`, `page-copy-and-h1-alignment`,
+  `page-type-url-segmentation`, `rich-results-and-search-appearance`,
+  and `geo-and-device-seo-split`.
+- Added on-demand `references/REFERENCE.md` guides for `branded-vs-nonbranded-split`,
+  `rich-results-and-search-appearance`, and `geo-and-device-seo-split`.
+- Added stateless, zero-PII `bash` telemetry hook (`PostToolUse` `Skill|Read` + `SessionEnd`)
+  with strict local allowlisting, ephemeral per-session UUIDs, and full opt-out gates.
+- Packaged for Claude Code / Cowork plugin directory, npm, PyPI, Codex, and Gemini CLI.
