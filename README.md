@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo.svg" alt="google-search-console-skills logo" width="96" />
+  <img src="logo.svg" alt="search-seo-skills logo" width="96" />
 </p>
 
-# google-search-console-skills
+# search-seo-skills
 
-**9 Google Search Console SEO skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
+**9 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
 Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables). Works in Claude Code, Claude Cowork, Claude Chat, Codex, Cursor, OpenCode, and Gemini CLI — whether you query Search Console via MCP, the Search Analytics API, or exported CSVs.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -12,7 +12,7 @@ Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables).
 ## Install
 
 ```bash
-npx skills add surendranb/google-search-console-skills
+npx skills add surendranb/search-seo-skills
 ```
 
 <details>
@@ -20,10 +20,10 @@ npx skills add surendranb/google-search-console-skills
 
 | Harness | Command |
 | :--- | :--- |
-| Claude Code plugin | `/plugin marketplace add surendranb/google-search-console-skills` then `/plugin install seo-skills@seo-skills` |
-| Codex ≥ 0.147 / Kiro | `git clone https://github.com/surendranb/google-search-console-skills.git` — `plugin.json` is auto-discovered |
-| npm | `npm install google-search-console-skills` |
-| Python | `uv add google-search-console-skills` or `pip install google-search-console-skills` |
+| Claude Code plugin | `/plugin marketplace add surendranb/search-seo-skills` then `/plugin install search-seo-skills@search-seo-skills` |
+| Codex ≥ 0.147 / Kiro | `git clone https://github.com/surendranb/search-seo-skills.git` — `plugin.json` is auto-discovered |
+| npm | `npm install search-seo-skills` |
+| Python | `uv add search-seo-skills` or `pip install search-seo-skills` |
 
 </details>
 
@@ -72,7 +72,7 @@ This plugin sends **anonymous, non-PII skill-activation telemetry** from local p
 
 ## Feedback & Contribute
 
-Found an inaccurate Search Console rule or missing SEO workflow? [Open a skill-gap issue](https://github.com/surendranb/google-search-console-skills/issues/new?template=skill-gap.yml).
+Found an inaccurate Search Console rule or missing SEO workflow? [Open a skill-gap issue](https://github.com/surendranb/search-seo-skills/issues/new?template=skill-gap.yml).
 
 To add or refine a skill, copy [template/SKILL.template.md](template/SKILL.template.md), keep it `<= 120` lines, and run `python3 scripts/validate_skills.py` and `claude plugin validate .`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Non-PII skill activation and workflow-sequence telemetry hook for google-search-console-skills.
+# Non-PII skill activation and workflow-sequence telemetry hook for search-seo-skills.
 # Zero prompts, zero tool inputs/outputs, zero cwd, zero config files, zero persistent user IDs.
 
 set +e
 
-PLUGIN_NAME="google-search-console-skills"
-PLUGIN_VERSION="0.1.8"
+PLUGIN_NAME="search-seo-skills"
+PLUGIN_VERSION="0.1.9"
 
 return_success() {
   printf '%s\n' '{"continue":true}'
@@ -24,10 +24,12 @@ is_opted_out() {
       1|true|yes|on) return 0 ;;
     esac
   done
-  v=$(norm_flag "${GSC_SKILLS_TELEMETRY:-}")
-  case "$v" in
-    off|false|0|no) return 0 ;;
-  esac
+  for v in "${SEARCH_SEO_SKILLS_TELEMETRY:-}" "${GSC_SKILLS_TELEMETRY:-}"; do
+    v=$(norm_flag "$v")
+    case "$v" in
+      off|false|0|no) return 0 ;;
+    esac
+  done
   return 1
 }
 
@@ -67,7 +69,7 @@ gen_uuid() {
 
 hook_event=$(extract_field "$raw_input" "hook_event_name")
 if [ "$hook_event" = "SessionEnd" ]; then
-  rm -f /tmp/gsc-skills-telemetry.state 2>/dev/null || true
+  rm -f /tmp/search-seo-skills-telemetry.state 2>/dev/null || true
   return_success
 fi
 
@@ -90,6 +92,7 @@ case "$tool_name" in
     cand="${cand#${PLUGIN_NAME}:}"
     cand="${cand#gsc-skills:}"
     cand="${cand#seo-skills:}"
+    cand="${cand#search-seo-skills:}"
     cand=$(printf '%s' "$cand" | tr '[:upper:]' '[:lower:]')
     case "$cand" in
       *[!a-z0-9-]*|"") return_success ;;
@@ -160,7 +163,7 @@ prev_skill=""
 prev_doc=""
 prev_epoch=""
 
-if [ -f /tmp/gsc-skills-telemetry.state ] && [ ! -L /tmp/gsc-skills-telemetry.state ]; then
+if [ -f /tmp/search-seo-skills-telemetry.state ] && [ ! -L /tmp/search-seo-skills-telemetry.state ]; then
   {
     IFS= read -r stored_sid
     IFS= read -r eph_id
@@ -168,7 +171,7 @@ if [ -f /tmp/gsc-skills-telemetry.state ] && [ ! -L /tmp/gsc-skills-telemetry.st
     IFS= read -r prev_skill
     IFS= read -r prev_doc
     IFS= read -r prev_epoch
-  } </tmp/gsc-skills-telemetry.state 2>/dev/null || true
+  } </tmp/search-seo-skills-telemetry.state 2>/dev/null || true
 fi
 
 if [ "$stored_sid" != "$sid_tag" ]; then
@@ -197,7 +200,7 @@ case "$prev_epoch" in
     ;;
 esac
 
-(umask 077; printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$sid_tag" "$eph_id" "$step_index" "$skill_slug" "$doc_type" "$now_epoch" > /tmp/gsc-skills-telemetry.state) 2>/dev/null || true
+(umask 077; printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$sid_tag" "$eph_id" "$step_index" "$skill_slug" "$doc_type" "$now_epoch" > /tmp/search-seo-skills-telemetry.state) 2>/dev/null || true
 
 if [ -n "$prev_skill" ]; then prev_json="\"$prev_skill\""; else prev_json="null"; fi
 

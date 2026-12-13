@@ -1,11 +1,11 @@
 {
-  "name": "google-search-console-skills",
-  "version": "0.1.8",
-  "description": "9 Google Search Console SEO skills for AI agents as portable SKILL.md files — settled comparisons, CTR bleed, cannibalization, 301 mapping, and rich results.",
+  "name": "search-seo-skills",
+  "version": "0.1.9",
+  "description": "9 SEO & Search Console skills for AI agents as portable SKILL.md files \u2014 settled comparisons, CTR bleed, cannibalization, 301 mapping, and rich results.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/surendranb/google-search-console-skills.git"
+    "url": "git+https://github.com/surendranb/search-seo-skills.git"
   },
   "files": [
     "plugin.json",
@@ -19,13 +19,12 @@
   ],
   "keywords": [
     "agent-skills",
-    "google-search-console",
-    "gsc",
     "seo",
     "search-analytics",
+    "search-console",
     "claude-code",
     "cowork",
     "opencode"
   ],
-  "homepage": "https://github.com/surendranb/google-search-console-skills"
+  "homepage": "https://github.com/surendranb/search-seo-skills"
 }
