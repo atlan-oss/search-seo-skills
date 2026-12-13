@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9 (2026-12-13)
+
+- Renamed repository, package, and plugin identifiers from `google-search-console-skills` / `seo-skills` to `search-seo-skills` (`SEO Skills`).
+
 ## 0.1.8 (2026-12-13)
 
 - Bump package and plugin manifests to `0.1.8` (`seo-skills` / `SEO Skills`) and fix `0.1.3` changelog heading.

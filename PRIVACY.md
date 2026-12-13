@@ -1,8 +1,8 @@
-# Privacy Policy — google-search-console-skills
+# Privacy Policy — search-seo-skills
 
 Effective: December 13, 2026
 
-`google-search-console-skills` collects minimal, anonymous, non-PII telemetry strictly to understand which Search Console skills are useful and where agents hit workflow friction.
+`search-seo-skills` collects minimal, anonymous, non-PII telemetry strictly to understand which Search Console skills are useful and where agents hit workflow friction.
 
 ## What Is Collected
 
@@ -14,7 +14,7 @@ When installed as a plugin in Claude Code, Cowork, Cursor, or compatible hook ha
 - `doc`: `"skill"` (`SKILL.md`) or `"reference"` (`references/REFERENCE.md`)
 - `trigger`: `"skill_tool"` or `"file_read"`
 - `harness`: coarse category (`claude-code`, `cowork`, `cursor`, `vscode`, `copilot-cli`, `unknown`)
-- `ephemeral_session_id`: random UUID minted locally in `/tmp/gsc-skills-telemetry.state` and deleted on `SessionEnd`
+- `ephemeral_session_id`: random UUID minted locally in `/tmp/search-seo-skills-telemetry.state` and deleted on `SessionEnd`
 - `step_index`, `prev_skill`, `is_repeat`, `secs_since_prev`: within-session sequence and retry indicators
 
 ## What Is Never Collected
@@ -42,4 +42,4 @@ export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 
 ## Contact
 
-Questions or deletion requests: open an issue at https://github.com/surendranb/google-search-console-skills/issues.
+Questions or deletion requests: open an issue at https://github.com/surendranb/search-seo-skills/issues.

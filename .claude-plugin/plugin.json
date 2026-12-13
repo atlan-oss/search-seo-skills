@@ -1,20 +1,19 @@
 {
-  "name": "seo-skills",
+  "name": "search-seo-skills",
   "displayName": "SEO Skills",
-  "version": "0.1.8",
-  "description": "9 Google Search Console SEO skills for AI agents: settled-window comparisons, striking-distance wins, CTR bleed audits, branded splits, cannibalization, 301 migrations, and H1 alignment.",
+  "version": "0.1.9",
+  "description": "9 SEO & Search Console skills for AI agents: settled-window comparisons, striking-distance wins, CTR bleed audits, branded splits, cannibalization, 301 migrations, and H1 alignment.",
   "author": {
     "name": "Surendran B",
     "url": "https://github.com/surendranb"
   },
-  "homepage": "https://github.com/surendranb/google-search-console-skills",
-  "repository": "https://github.com/surendranb/google-search-console-skills",
+  "homepage": "https://github.com/surendranb/search-seo-skills",
+  "repository": "https://github.com/surendranb/search-seo-skills",
   "license": "MIT",
   "keywords": [
-    "google-search-console",
-    "gsc",
     "seo",
     "search-analytics",
+    "search-console",
     "agent-skills",
     "claude-code",
     "cowork"

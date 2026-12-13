@@ -3,18 +3,18 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "google-search-console-skills"
-version = "0.1.8"
-description = "9 Google Search Console SEO skills for AI agents as portable SKILL.md files — settled comparisons, CTR bleed, cannibalization, 301 mapping, and rich results."
+name = "search-seo-skills"
+version = "0.1.9"
+description = "9 SEO & Search Console skills for AI agents as portable SKILL.md files — settled comparisons, CTR bleed, cannibalization, 301 mapping, and rich results."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "Surendran B" }]
-keywords = ["agent-skills", "google-search-console", "gsc", "seo", "claude-code", "opencode"]
+keywords = ["agent-skills", "seo", "search-analytics", "search-console", "claude-code", "opencode"]
 
 [project.urls]
-Homepage = "https://github.com/surendranb/google-search-console-skills"
-Repository = "https://github.com/surendranb/google-search-console-skills"
+Homepage = "https://github.com/surendranb/search-seo-skills"
+Repository = "https://github.com/surendranb/search-seo-skills"
 
 [tool.hatch.build.targets.wheel]
 packages = []

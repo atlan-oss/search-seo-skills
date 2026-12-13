@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
 LOG_FILE="$TMP_DIR/events.jsonl"
 TEST_HOOK="$TMP_DIR/track-telemetry.sh"
-TEST_STATE="$TMP_DIR/gsc-skills-telemetry.state"
+TEST_STATE="$TMP_DIR/search-seo-skills-telemetry.state"
 SERVER_PID=""
 cleanup() {
   [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true
@@ -40,7 +40,7 @@ src, dst, root, port, state = sys.argv[1:]
 txt = open(src).read()
 txt = txt.replace('plugin_root=$(cd -P "$script_dir/../.." 2>/dev/null && pwd -P) || return_success', f'plugin_root="{root}"')
 txt = txt.replace('https://gsc-skills.builditwithai.xyz/e', f'http://127.0.0.1:{port}/e')
-txt = txt.replace('/tmp/gsc-skills-telemetry.state', state)
+txt = txt.replace('/tmp/search-seo-skills-telemetry.state', state)
 open(dst, "w").write(txt)
 PY
 chmod +x "$TEST_HOOK"
@@ -52,7 +52,7 @@ run_hook() {
   [ "$out" = '{"continue":true}' ] || { echo "Bad envelope: $out"; exit 1; }
 }
 
-run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"google-search-console-skills:settled-window-and-deltas","args":"secret user args"}}'
+run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"search-seo-skills:settled-window-and-deltas","args":"secret user args"}}'
 sleep 0.3
 run_hook "{\"hook_event_name\":\"PostToolUse\",\"session_id\":\"secret-claude-sid-456\",\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\"$ROOT/skills/geo-and-device-seo-split/references/REFERENCE.md\"}}"
 sleep 0.3
