@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 (2026-12-13)
+
+- Updated `displayName` to `SEO Skills` for clear, brand-neutral directory listing.
+
 ## 0.1.5 (2026-12-13)
 
 - Updated plugin manifest name to `gsc-skills` (`GSC Skills`).
