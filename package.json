@@ -1,7 +1,7 @@
 {
   "name": "google-search-console-skills",
-  "version": "0.1.3",
-  "description": "9 telemetry-backed Google Search Console SEO skills for AI agents as portable SKILL.md files.",
+  "version": "0.1.4",
+  "description": "9 Google Search Console SEO skills for AI agents as portable SKILL.md files — settled comparisons, CTR bleed, cannibalization, 301 mapping, and rich results.",
   "license": "MIT",
   "repository": {
     "type": "git",

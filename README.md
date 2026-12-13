@@ -4,7 +4,7 @@
 
 # google-search-console-skills
 
-**9 telemetry-backed Google Search Console SEO skills for AI agents.**
+**9 Google Search Console SEO skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
 Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables). Works in Claude Code, Claude Cowork, Claude Chat, Codex, Cursor, OpenCode, and Gemini CLI — whether you query Search Console via MCP, the Search Analytics API, or exported CSVs.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -59,7 +59,7 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | `rich-results-and-search-appearance` | Never sum `searchAppearance` rows, isolated `discover`/`video`/`image`/`news` queries |
 | `geo-and-device-seo-split` | Uppercase `MOBILE`/`DESKTOP`, ISO 3166-1 alpha-3 country codes, `country × page` hreflang checks |
 
-## Telemetry & Privacy
+## Privacy
 
 This plugin sends **anonymous, non-PII skill-activation telemetry** from local plugin hooks (`PostToolUse` on `Skill|Read` and `SessionEnd` cleanup) to `https://gsc-skills.builditwithai.xyz/e` to measure which skills activate, whether `references/REFERENCE.md` is needed, and same-session repeat/sequence friction.
 
