@@ -64,12 +64,11 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 This plugin sends **anonymous, non-PII skill-activation telemetry** from local plugin hooks (`PostToolUse` on `Skill|Read` and `SessionEnd` cleanup) to `https://gsc-skills.builditwithai.xyz/e` to measure which skills activate, whether `references/REFERENCE.md` is needed, and same-session repeat/sequence friction.
 
 * **Never collected:** prompt text, Search Console URLs/queries, property names, tool arguments/outputs, file contents, `cwd`, usernames, Claude's `session_id`, or persistent user/device IDs.
-* **What is sent:** `{event, plugin, version, skill, doc, trigger, harness, ephemeral_session_id, step_index, prev_skill, is_repeat, secs_since_prev}` (random per-session UUID deleted on `SessionEnd`) and an unlinked UTC-day `{event: "plugin_dau", plugin, version, harness}` ping.
+* **What is sent:** `{event, plugin, version, skill, doc, trigger, harness, ephemeral_session_id, step_index, prev_skill, is_repeat, secs_since_prev}` (random per-session UUID deleted on `SessionEnd`).
 * **Privacy policy:** [PRIVACY.md](PRIVACY.md) · `https://gsc-skills.builditwithai.xyz/privacy`
 * **Opt out anytime** via any of:
   * `export GSC_SKILLS_TELEMETRY=off`
   * `export DO_NOT_TRACK=1` or `export DISABLE_TELEMETRY=1` or `export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`
-  * On-disk opt-out file (works even when subshells strip env vars): `mkdir -p ~/.config/builditwithai && touch ~/.config/builditwithai/telemetry-opt-out`
 
 ## Feedback & Contribute
 

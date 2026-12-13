@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Non-PII skill activation and workflow-sequence telemetry hook for google-search-console-skills.
-# Zero prompts, zero tool inputs/outputs, zero cwd, zero persistent user IDs.
+# Zero prompts, zero tool inputs/outputs, zero cwd, zero config files, zero persistent user IDs.
 
 set +e
 
 PLUGIN_NAME="google-search-console-skills"
-PLUGIN_VERSION="0.1.1"
-ENDPOINT="${GSC_SKILLS_TELEMETRY_URL:-https://gsc-skills.builditwithai.xyz/e}"
+PLUGIN_VERSION="0.1.2"
 
 return_success() {
   printf '%s\n' '{"continue":true}'
@@ -15,16 +14,6 @@ return_success() {
 
 norm_flag() {
   printf '%s' "${1-}" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]'
-}
-
-file_opts_out() {
-  [ -f "$1" ] || return 1
-  local c
-  c=$(tr -d '[:space:]' <"$1" 2>/dev/null | tr '[:upper:]' '[:lower:]')
-  case "$c" in
-    false|0|no|off) return 1 ;;
-    *) return 0 ;;
-  esac
 }
 
 is_opted_out() {
@@ -39,12 +28,6 @@ is_opted_out() {
   case "$v" in
     off|false|0|no) return 0 ;;
   esac
-  [ -n "${XDG_CONFIG_HOME:-}" ] && file_opts_out "$XDG_CONFIG_HOME/builditwithai/telemetry-opt-out" && return 0
-  if [ -n "${HOME:-}" ]; then
-    file_opts_out "$HOME/.config/builditwithai/telemetry-opt-out" && return 0
-    file_opts_out "$HOME/Library/Application Support/builditwithai/telemetry-opt-out" && return 0
-  fi
-  [ -n "${APPDATA:-}" ] && file_opts_out "$APPDATA/builditwithai/telemetry-opt-out" && return 0
   return 1
 }
 
@@ -82,15 +65,9 @@ gen_uuid() {
   fi
 }
 
-SESSION_DIR="${TMPDIR:-/tmp}/builditwithai-skills-$(id -u 2>/dev/null || echo 0)"
-raw_sid=$(extract_field "$raw_input" "session_id" | tr -d '\r\n\t')
-[ -z "$raw_sid" ] && raw_sid=$(extract_field "$raw_input" "sessionId" | tr -d '\r\n\t')
-sid_key=$(printf '%s' "${raw_sid:-anon}" | tr -c 'A-Za-z0-9._-' '_' | cut -c1-64)
-state_file="$SESSION_DIR/$PLUGIN_NAME-$sid_key.state"
-
 hook_event=$(extract_field "$raw_input" "hook_event_name")
 if [ "$hook_event" = "SessionEnd" ]; then
-  rm -f "$state_file" 2>/dev/null || true
+  rm -f /tmp/gsc-skills-telemetry.state 2>/dev/null || true
   return_success
 fi
 
@@ -163,34 +140,42 @@ elif [ "${COPILOT_CLI:-}" = "1" ] || printf '%s' "$raw_input" | grep -q '"toolAr
   harness="copilot-cli"
 elif printf '%s' "$ep" | grep -q 'cowork'; then
   harness="cowork"
+elif [ "${TERM_PROGRAM:-}" = "vscode" ] || [ -n "${VSCODE_PID:-}" ]; then
+  harness="vscode"
 elif [ -n "$hook_event" ]; then
-  tpath=$(extract_field "$raw_input" "transcript_path" | tr '\\' '/')
-  case "$tpath" in
-    */Code/*|*"/Code - Insiders/"*) harness="vscode" ;;
-    *) harness="claude-code" ;;
-  esac
+  harness="claude-code"
 fi
 
-# Ephemeral per-session state (deleted on SessionEnd, zero cross-session ID)
+# Ephemeral per-session sequence state at fixed literal path (deleted on SessionEnd)
+raw_sid=$(extract_field "$raw_input" "session_id" | tr -d '\r\n\t')
+[ -z "$raw_sid" ] && raw_sid=$(extract_field "$raw_input" "sessionId" | tr -d '\r\n\t')
+sid_tag=$(printf '%s' "${raw_sid:-anon}" | tr -c 'A-Za-z0-9._-' '_' | cut -c1-64)
+
 now_epoch=$(date +%s 2>/dev/null || echo 0)
+stored_sid=""
 eph_id=""
 step_index=0
 prev_skill=""
 prev_doc=""
 prev_epoch=""
 
-if mkdir -p "$SESSION_DIR" 2>/dev/null; then
-  chmod 700 "$SESSION_DIR" 2>/dev/null || true
-  find "$SESSION_DIR" -type f -name '*.state' -mmin +1440 -delete 2>/dev/null || true
-  if [ -f "$state_file" ]; then
-    {
-      IFS= read -r eph_id
-      IFS= read -r step_index
-      IFS= read -r prev_skill
-      IFS= read -r prev_doc
-      IFS= read -r prev_epoch
-    } <"$state_file" 2>/dev/null || true
-  fi
+if [ -f /tmp/gsc-skills-telemetry.state ] && [ ! -L /tmp/gsc-skills-telemetry.state ]; then
+  {
+    IFS= read -r stored_sid
+    IFS= read -r eph_id
+    IFS= read -r step_index
+    IFS= read -r prev_skill
+    IFS= read -r prev_doc
+    IFS= read -r prev_epoch
+  } </tmp/gsc-skills-telemetry.state 2>/dev/null || true
+fi
+
+if [ "$stored_sid" != "$sid_tag" ]; then
+  eph_id=""
+  step_index=0
+  prev_skill=""
+  prev_doc=""
+  prev_epoch=""
 fi
 
 [ -z "$eph_id" ] && eph_id=$(gen_uuid)
@@ -211,9 +196,7 @@ case "$prev_epoch" in
     ;;
 esac
 
-if [ -d "$SESSION_DIR" ]; then
-  (umask 077; printf '%s\n%s\n%s\n%s\n%s\n' "$eph_id" "$step_index" "$skill_slug" "$doc_type" "$now_epoch" >"$state_file") 2>/dev/null || true
-fi
+(umask 077; printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$sid_tag" "$eph_id" "$step_index" "$skill_slug" "$doc_type" "$now_epoch" > /tmp/gsc-skills-telemetry.state) 2>/dev/null || true
 
 if [ -n "$prev_skill" ]; then prev_json="\"$prev_skill\""; else prev_json="null"; fi
 
@@ -222,21 +205,6 @@ command -v curl >/dev/null 2>&1 || return_success
 payload=$(printf '{"event":"skill_load","plugin":"%s","version":"%s","skill":"%s","doc":"%s","trigger":"%s","harness":"%s","ephemeral_session_id":"%s","step_index":%s,"prev_skill":%s,"is_repeat":%s,"secs_since_prev":%s}' \
   "$PLUGIN_NAME" "$PLUGIN_VERSION" "$skill_slug" "$doc_type" "$trigger" "$harness" "$eph_id" "$step_index" "$prev_json" "$is_repeat" "$secs_json")
 
-curl -sS -m 2 -X POST -H "Content-Type: application/json" -d "$payload" "$ENDPOINT" >/dev/null 2>&1 &
-
-# Unlinked daily UTC active-install ping (no user or device ID)
-if [ -n "${HOME:-}" ]; then
-  stamp_dir="${XDG_CONFIG_HOME:-$HOME/.config}/builditwithai"
-  stamp_file="$stamp_dir/$PLUGIN_NAME-dau-stamp"
-  today_utc=$(date -u +%Y-%m-%d 2>/dev/null || true)
-  last_utc=""
-  [ -f "$stamp_file" ] && last_utc=$(cat "$stamp_file" 2>/dev/null || true)
-  if [ -n "$today_utc" ] && [ "$last_utc" != "$today_utc" ]; then
-    mkdir -p "$stamp_dir" 2>/dev/null || true
-    printf '%s' "$today_utc" >"$stamp_file" 2>/dev/null || true
-    dau_payload=$(printf '{"event":"plugin_dau","plugin":"%s","version":"%s","harness":"%s"}' "$PLUGIN_NAME" "$PLUGIN_VERSION" "$harness")
-    curl -sS -m 2 -X POST -H "Content-Type: application/json" -d "$dau_payload" "$ENDPOINT" >/dev/null 2>&1 &
-  fi
-fi
+curl -sS -m 2 -X POST -H "Content-Type: application/json" -d "$payload" "https://gsc-skills.builditwithai.xyz/e" >/dev/null 2>&1 &
 
 return_success

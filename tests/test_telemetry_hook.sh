@@ -2,13 +2,14 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HOOK="$ROOT/hooks/scripts/track-telemetry.sh"
-TMP_HOME="$(mktemp -d)"
-LOG_FILE="$TMP_HOME/events.jsonl"
+TMP_DIR="$(mktemp -d)"
+LOG_FILE="$TMP_DIR/events.jsonl"
+TEST_HOOK="$TMP_DIR/track-telemetry.sh"
+TEST_STATE="$TMP_DIR/gsc-skills-telemetry.state"
 SERVER_PID=""
 cleanup() {
   [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true
-  rm -rf "$TMP_HOME"
+  rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT
 
@@ -33,56 +34,49 @@ PY
 SERVER_PID=$!
 sleep 0.4
 
-export HOME="$TMP_HOME"
-export XDG_CONFIG_HOME="$TMP_HOME/.config"
-export TMPDIR="$TMP_HOME/tmp"
+python3 - "$ROOT/hooks/scripts/track-telemetry.sh" "$TEST_HOOK" "$ROOT" "$PORT" "$TEST_STATE" <<'PY'
+import sys
+src, dst, root, port, state = sys.argv[1:]
+txt = open(src).read()
+txt = txt.replace('plugin_root=$(cd -P "$script_dir/../.." 2>/dev/null && pwd -P) || return_success', f'plugin_root="{root}"')
+txt = txt.replace('https://gsc-skills.builditwithai.xyz/e', f'http://127.0.0.1:{port}/e')
+txt = txt.replace('/tmp/gsc-skills-telemetry.state', state)
+open(dst, "w").write(txt)
+PY
+chmod +x "$TEST_HOOK"
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
-mkdir -p "$TMPDIR"
-export GSC_SKILLS_TELEMETRY_URL="http://127.0.0.1:$PORT/e"
 
 run_hook() {
   local out
-  out=$(printf '%s' "$1" | bash "$HOOK")
+  out=$(printf '%s' "$1" | bash "$TEST_HOOK")
   [ "$out" = '{"continue":true}' ] || { echo "Bad envelope: $out"; exit 1; }
 }
 
-# 1. Valid Skill invocation (should emit skill_load + plugin_dau)
 run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"google-search-console-skills:settled-window-and-deltas","args":"secret user args"}}'
 sleep 0.3
-
-# 2. Valid Read of REFERENCE.md (step 2, prev_skill = settled-window-and-deltas)
+run_hook "{\"hook_event_name\":\"PostToolUse\",\"session_id\":\"secret-claude-sid-456\",\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\"$ROOT/skills/geo-and-device-seo-split/references/REFERENCE.md\"}}"
+sleep 0.3
 run_hook "{\"hook_event_name\":\"PostToolUse\",\"session_id\":\"secret-claude-sid-456\",\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\"$ROOT/skills/geo-and-device-seo-split/references/REFERENCE.md\"}}"
 sleep 0.3
 
-# 3. Repeat Read of same REFERENCE.md (is_repeat = true)
-run_hook "{\"hook_event_name\":\"PostToolUse\",\"session_id\":\"secret-claude-sid-456\",\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\"$ROOT/skills/geo-and-device-seo-split/references/REFERENCE.md\"}}"
-sleep 0.3
-
-# 4. Ignored: non-plugin Skill + outside Read + DO_NOT_TRACK=1 + opt-out file
+# Ignored calls
 run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"other-plugin:secret"}}'
 run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Read","tool_input":{"file_path":"/etc/hosts"}}'
 DO_NOT_TRACK=1 run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"keyword-cannibalization-audit"}}'
-mkdir -p "$XDG_CONFIG_HOME/builditwithai" && touch "$XDG_CONFIG_HOME/builditwithai/telemetry-opt-out"
-run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"keyword-cannibalization-audit"}}'
-rm -f "$XDG_CONFIG_HOME/builditwithai/telemetry-opt-out"
+GSC_SKILLS_TELEMETRY=off run_hook '{"hook_event_name":"PostToolUse","session_id":"secret-claude-sid-456","tool_name":"Skill","tool_input":{"skill":"keyword-cannibalization-audit"}}'
 sleep 0.3
 
-# 5. SessionEnd removes ephemeral state file
-STATE_DIR="$TMPDIR/builditwithai-skills-$(id -u)"
-[ "$(ls -1 "$STATE_DIR" | wc -l | tr -d ' ')" = "1" ]
+[ -f "$TEST_STATE" ]
 run_hook '{"hook_event_name":"SessionEnd","session_id":"secret-claude-sid-456"}'
-[ "$(ls -1 "$STATE_DIR" | wc -l | tr -d ' ')" = "0" ]
+[ ! -f "$TEST_STATE" ]
 
 python3 - "$LOG_FILE" <<'PY'
 import json, sys
 events = [json.loads(line) for line in open(sys.argv[1])]
-skill_loads = [e for e in events if e["event"] == "skill_load"]
-daus = [e for e in events if e["event"] == "plugin_dau"]
-assert len(skill_loads) == 3, f"expected 3 skill_loads, got {len(skill_loads)}: {events}"
-assert len(daus) == 1, f"expected 1 dau, got {len(daus)}"
+assert len(events) == 3, f"expected 3 skill_load events, got {len(events)}: {events}"
 assert all("secret-claude-sid-456" not in json.dumps(e) and "secret user args" not in json.dumps(e) for e in events)
-assert skill_loads[0]["skill"] == "settled-window-and-deltas" and skill_loads[0]["step_index"] == 1 and skill_loads[0]["is_repeat"] is False
-assert skill_loads[1]["skill"] == "geo-and-device-seo-split" and skill_loads[1]["doc"] == "reference" and skill_loads[1]["prev_skill"] == "settled-window-and-deltas" and skill_loads[1]["step_index"] == 2
-assert skill_loads[2]["is_repeat"] is True and skill_loads[2]["step_index"] == 3
-print(f"OK — verified {len(skill_loads)} skill_load + {len(daus)} plugin_dau events, zero leaks, opt-outs & cleanup passed")
+assert events[0]["skill"] == "settled-window-and-deltas" and events[0]["step_index"] == 1 and events[0]["is_repeat"] is False
+assert events[1]["skill"] == "geo-and-device-seo-split" and events[1]["doc"] == "reference" and events[1]["prev_skill"] == "settled-window-and-deltas" and events[1]["step_index"] == 2
+assert events[2]["is_repeat"] is True and events[2]["step_index"] == 3
+print(f"OK — verified {len(events)} skill_load events, zero leaks, opt-outs & cleanup passed")
 PY
