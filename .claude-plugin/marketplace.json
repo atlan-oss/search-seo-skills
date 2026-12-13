@@ -1,16 +1,16 @@
 {
-  "name": "gsc-skills",
+  "name": "seo-skills",
   "owner": {
     "name": "Surendran B",
     "url": "https://github.com/surendranb"
   },
   "metadata": {
     "description": "9 Google Search Console SEO skills for AI agents: settled-window comparisons, striking-distance wins, CTR bleed audits, branded splits, cannibalization, 301 migrations, and H1 alignment.",
-    "version": "0.1.6"
+    "version": "0.1.7"
   },
   "plugins": [
     {
-      "name": "gsc-skills",
+      "name": "seo-skills",
       "source": "./",
       "description": "9 Google Search Console SEO skills for AI agents: settled-window comparisons, striking-distance wins, CTR bleed audits, branded splits, cannibalization, 301 migrations, and H1 alignment.",
       "strict": false

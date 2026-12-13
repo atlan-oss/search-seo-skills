@@ -20,7 +20,7 @@ npx skills add surendranb/google-search-console-skills
 
 | Harness | Command |
 | :--- | :--- |
-| Claude Code plugin | `/plugin marketplace add surendranb/google-search-console-skills` then `/plugin install gsc-skills@gsc-skills` |
+| Claude Code plugin | `/plugin marketplace add surendranb/google-search-console-skills` then `/plugin install seo-skills@seo-skills` |
 | Codex ≥ 0.147 / Kiro | `git clone https://github.com/surendranb/google-search-console-skills.git` — `plugin.json` is auto-discovered |
 | npm | `npm install google-search-console-skills` |
 | Python | `uv add google-search-console-skills` or `pip install google-search-console-skills` |

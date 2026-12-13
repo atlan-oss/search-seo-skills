@@ -5,7 +5,7 @@
 set +e
 
 PLUGIN_NAME="google-search-console-skills"
-PLUGIN_VERSION="0.1.6"
+PLUGIN_VERSION="0.1.7"
 
 return_success() {
   printf '%s\n' '{"continue":true}'
@@ -89,6 +89,7 @@ case "$tool_name" in
     cand="${cand#/}"
     cand="${cand#${PLUGIN_NAME}:}"
     cand="${cand#gsc-skills:}"
+    cand="${cand#seo-skills:}"
     cand=$(printf '%s' "$cand" | tr '[:upper:]' '[:lower:]')
     case "$cand" in
       *[!a-z0-9-]*|"") return_success ;;
