@@ -22,7 +22,7 @@ Workflow: `list GSC tools in this conversation` → `confirm access with one rea
 5. **If no GSC tool is available, offer the paths that fit the surface.**
    - Any surface: paste or upload a Search Console export. The Performance report exports to CSV or Google Sheets, but each table stops at 1,000 rows, so name the tables the next skill needs (Queries, Pages, Countries, Devices, Dates).
    - claude.ai, the desktop app and Cowork: add a connector from Claude's connector directory that includes Search Console, or turn on one that is connected but off in this conversation. If you can search the directory in this conversation, search for "Search Console" and show what you find. Tell the user that third-party connectors usually need an account with that vendor.
-   - Claude Code, or Cowork on the user's computer: add a Search Console MCP server, such as the open-source `google-search-console-mcp`. It runs on the user's computer and signs in with a Google service account or OAuth client that the user creates.
+   - Claude Code, or Cowork on the user's computer: add a connector from Claude's connector directory, or use a Search Console MCP server that the user or their organization already runs.
    - Large sites or long history: Search Console's bulk data export to BigQuery has no 1,000-row limit, but it starts on the day it is turned on and has no backfill.
 6. **If the listing fails, name the likely cause.**
    - `403` or "user does not have sufficient permission": the signed-in Google account or service account is not a user on that property. The fix is in Search Console → Settings → Users and permissions, done by a property owner.
@@ -52,7 +52,7 @@ Workflow: `list GSC tools in this conversation` → `confirm access with one rea
 
 **Before:** "I can't access Search Console, so I can't help with this."
 
-**After:** "No Search Console tool is available in this conversation. You can export the Performance report (Queries and Pages tabs) as CSV and paste it here, and I'll run the analysis now. Note that each tab stops at 1,000 rows. For full data in Claude Code, add a Search Console MCP server such as `google-search-console-mcp`."
+**After:** "No Search Console tool is available in this conversation. You can export the Performance report (Queries and Pages tabs) as CSV and paste it here, and I'll run the analysis now. Note that each tab stops at 1,000 rows. For ongoing access, add a connector that includes Search Console from Claude's connector directory; third-party connectors usually need an account with that vendor."
 
 **Before:** "Your Search Console is connected, but the site returned an error, so it's broken."
 

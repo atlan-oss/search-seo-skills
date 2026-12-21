@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "search-seo-skills"
-version = "0.2.0"
+version = "0.2.1"
 description = "33 SEO & Search Console skills for AI agents as portable SKILL.md files — settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO."
 readme = "README.md"
 license = { text = "MIT" }

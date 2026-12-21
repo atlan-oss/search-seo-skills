@@ -5,7 +5,7 @@
 set +e
 
 PLUGIN_NAME="search-seo-skills"
-PLUGIN_VERSION="0.2.0"
+PLUGIN_VERSION="0.2.1"
 
 return_success() {
   printf '%s\n' '{"continue":true}'

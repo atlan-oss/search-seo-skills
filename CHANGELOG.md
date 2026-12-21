@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-21)
+
+- Removed the specific undeclared local MCP server reference (`google-search-console-mcp`) and setup/OAuth phrasing from `gsc-setup-check`.
+- Updated `gsc-setup-check` to point users to Claude's connector directory or a Search Console MCP server they or their organization already run.
+
 ## 0.2.0 (2026-12-20)
 
 - Added 24 skills, for 33 in total, grouped as setup and data integrity, reporting and diagnosis, opportunity, segments, indexing and technical, AI search, and cross-channel.
