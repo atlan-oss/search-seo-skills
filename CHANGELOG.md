@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2026-12-20)
+
+- Added 24 skills, for 33 in total, grouped as setup and data integrity, reporting and diagnosis, opportunity, segments, indexing and technical, AI search, and cross-channel.
+- New: `gsc-setup-check`, `gsc-property-resolution`, `totals-vs-top-n-integrity`, `data-export-and-archive`, `baseline-snapshot`, `year-over-year-and-seasonality`, `traffic-drop-triage`, `stakeholder-seo-report`, `page-deep-dive`, `keyword-discovery-from-gsc`, `content-decay-and-refresh`, `title-meta-rewrite`, `internal-link-opportunities`, `new-site-launch-tracking`, `query-intent-classification`, `international-and-hreflang`, `index-coverage-audit`, `url-inspection-triage`, `sitemap-hygiene`, `ai-search-share`, `ai-fanout-content-plan`, `seo-ppc-overlap`, `landing-page-value`, `keyword-list-export`.
+- `gsc-setup-check` is the only skill that describes connection paths. It makes one read-only site listing and never installs anything or asks for credentials.
+- Telemetry is unchanged apart from the version string. New skill names are sent the same way as existing ones.
+
 ## 0.1.9 (2026-12-13)
 
 - Renamed repository, package, and plugin identifiers from `google-search-console-skills` / `seo-skills` to `search-seo-skills` (`SEO Skills`).

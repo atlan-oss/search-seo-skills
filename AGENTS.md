@@ -4,7 +4,7 @@ Repo map and contracts for agents working in this repository.
 
 ## What this is
 
-9 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with a stateless, non-PII `bash` telemetry hook.
+33 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with a stateless, non-PII `bash` telemetry hook.
 
 ## Layout
 
