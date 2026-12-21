@@ -4,7 +4,7 @@
 
 # search-seo-skills
 
-**9 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
+**33 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
 Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables). Works in Claude Code, Claude Cowork, Claude Chat, Codex, Cursor, OpenCode, and Gemini CLI — whether you query Search Console via MCP, the Search Analytics API, or exported CSVs.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -43,21 +43,81 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | "Which queries drive `/pricing` before we rewrite the H1?" | `page-copy-and-h1-alignment` | Rewriting `<title>`/`<h1>` around one vanity term and erasing 80% of clicks |
 | "Compare blog vs product pages without undercounting totals" | `page-type-url-segmentation` | Summing top-1,000 `query` rows and calling it the sitewide total |
 | "Which pages get Product/Review rich results, and check Discover" | `rich-results-and-search-appearance` | Double-counting `searchAppearance` rows or inferring Discover from GA4 |
+| "Is Search Console connected? How do I connect it?" | `gsc-setup-check` | Claiming access from a tool name, or asking for credentials in chat |
+| "Traffic dropped last week — what happened?" | `traffic-drop-triage` | Blaming a Google update before ruling out data lag and tracking |
+| "Which sitemap URLs aren't indexed?" | `index-coverage-audit` | Trusting the deprecated sitemap `indexed` count |
+| "How much of our search traffic comes from AI Overviews?" | `ai-search-share` | Adding AI numbers to totals that already include them |
 | "Why did US mobile CTR drop while desktop held?" | `geo-and-device-seo-split` | Using 2-letter country codes (`us` vs `usa`) or missing mobile-only drops |
 
 ## The skills
 
+### Setup and data integrity
+
 | Skill | What it enforces |
 | :--- | :--- |
+| `gsc-setup-check` | Confirms which Search Console access this conversation has, with one read-only listing, and shows the connection paths that fit the user's surface |
+| `gsc-property-resolution` | Domain vs URL-prefix property strings, www/http variants, 400 vs 403 diagnosis |
 | `settled-window-and-deltas` | Probe latest settled date, equal-N weekday alignment, recompute CTR/position properly |
+| `totals-vs-top-n-integrity` | Site totals from unsegmented requests, anonymized-query gap, row caps and pagination |
+| `data-export-and-archive` | Paginated full export before the 16-month limit or an outage erases the data |
+
+### Reporting and diagnosis
+
+| Skill | What it enforces |
+| :--- | :--- |
+| `baseline-snapshot` | Fixed "moment zero" pack so later snapshots compare 1:1 |
+| `year-over-year-and-seasonality` | Current vs previous vs last year, 364-day alignment, moving holidays |
+| `traffic-drop-triage` | Decision tree from data lag to ranking updates to SERP changes |
+| `stakeholder-seo-report` | Answer-first weekly/monthly report with actions and owners |
+
+### Opportunity
+
+| Skill | What it enforces |
+| :--- | :--- |
 | `striking-distance-and-ctr-bleed` | Impression floor, brand separation, distinct prescriptions for pos 1–3 vs 4–10 vs 11–20 |
-| `branded-vs-nonbranded-split` | Native `brandedClassification` with unknown-vs-0% guard + typo-inclusive regex fallback |
-| `keyword-cannibalization-audit` | Paired `query + page` inspection separating URL-hygiene duplicates from competing content |
-| `migration-outage-and-decay` | Daily inflection pinpointing, historical query-click valuation, intent-matched 301 targets |
+| `page-deep-dive` | One URL end to end: query census, bands, inspection, ranked quick wins |
+| `keyword-discovery-from-gsc` | Existing query demand around a topic to plan a new page |
+| `content-decay-and-refresh` | Click loss vs own peak, split into position, CTR and demand loss |
+| `title-meta-rewrite` | Titles and metas at scale from each page's query census |
 | `page-copy-and-h1-alignment` | Full URL query census protecting `>=80%` click drivers + H2/FAQ routing + pre/post baseline |
+| `internal-link-opportunities` | Source → target → anchor links from real query × page data |
+| `new-site-launch-tracking` | First impressions, first queries and indexing progress for new sites and sections |
+
+### Segments
+
+| Skill | What it enforces |
+| :--- | :--- |
+| `branded-vs-nonbranded-split` | Native `brandedClassification` with unknown-vs-0% guard + typo-inclusive regex fallback |
+| `query-intent-classification` | Intent buckets in any language from a written rubric, plus prompt-like queries |
 | `page-type-url-segmentation` | Unsegmented site totals separate from top-N detail, template bucketing, crawl vs demand triage |
+| `geo-and-device-seo-split` | Uppercase `MOBILE`/`DESKTOP`, ISO 3166-1 alpha-3 country codes, `country × page` checks |
+| `international-and-hreflang` | Language-version pairs, wrong-country ranking, hreflang leaks |
+| `keyword-cannibalization-audit` | Paired `query + page` inspection separating URL-hygiene duplicates from competing content |
+
+### Indexing and technical
+
+| Skill | What it enforces |
+| :--- | :--- |
+| `index-coverage-audit` | Sitemap URLs vs URLs with impressions vs inspected status |
+| `url-inspection-triage` | Batch inspection within quota, grouped by coverage state and canonical mismatch |
+| `sitemap-hygiene` | Sitemap errors, stale downloads, non-canonical entries; writes only after confirmation |
+| `migration-outage-and-decay` | Daily inflection pinpointing, historical query-click valuation, intent-matched 301 targets |
 | `rich-results-and-search-appearance` | Never sum `searchAppearance` rows, isolated `discover`/`video`/`image`/`news` queries |
-| `geo-and-device-seo-split` | Uppercase `MOBILE`/`DESKTOP`, ISO 3166-1 alpha-3 country codes, `country × page` hreflang checks |
+
+### AI search
+
+| Skill | What it enforces |
+| :--- | :--- |
+| `ai-search-share` | AI Overviews / AI Mode share from the `generativeAi` scope without double counting |
+| `ai-fanout-content-plan` | Mid-position and conversational queries turned into sub-question coverage |
+
+### Cross-channel
+
+| Skill | What it enforces |
+| :--- | :--- |
+| `seo-ppc-overlap` | Organic strength per paid keyword, with an incrementality test before any spend cut |
+| `landing-page-value` | GSC clicks joined to analytics conversions to rank SEO work by value |
+| `keyword-list-export` | Clean, deduplicated keyword lists for third-party volume and difficulty tools |
 
 ## Privacy
 

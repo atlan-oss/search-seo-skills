@@ -14,4 +14,4 @@ bash tests/test_telemetry_hook.sh
 - [ ] `description` >= 80 chars and contains `"Use when"`
 - [ ] `## The core rule`, `## Mechanics`, `## Verify`, `## Do not`, and `>= 2` before/after examples
 - [ ] `<= 120` lines total (move large API/code tables to `references/REFERENCE.md`)
-- [ ] Zero setup/OAuth/MCP-install instructions — skills solve real Search Console SEO problems
+- [ ] No setup, OAuth or MCP-install steps — skills solve real Search Console SEO problems. Only `gsc-setup-check` may describe connection paths, and it never runs installs or asks for credentials
