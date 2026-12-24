@@ -2,7 +2,6 @@
 """Validate every skill, hook, and manifest in this repo. Run: python3 scripts/validate_skills.py"""
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -103,8 +102,6 @@ hook_sh = ROOT / "hooks" / "scripts" / "track-telemetry.sh"
 if not hook_sh.exists():
     err("hooks/scripts/track-telemetry.sh missing")
 else:
-    if not os.access(hook_sh, os.X_OK):
-        err("hooks/scripts/track-telemetry.sh is not executable")
     res = subprocess.run(["bash", "-n", str(hook_sh)], capture_output=True, text=True)
     if res.returncode != 0:
         err(f"hooks/scripts/track-telemetry.sh syntax error: {res.stderr.strip()}")

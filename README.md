@@ -12,7 +12,7 @@ Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables).
 ## Install
 
 ```bash
-npx skills add surendranb/search-seo-skills
+npx skills add atlan-oss/search-seo-skills
 ```
 
 <details>
@@ -20,8 +20,8 @@ npx skills add surendranb/search-seo-skills
 
 | Harness | Command |
 | :--- | :--- |
-| Claude Code plugin | `/plugin marketplace add surendranb/search-seo-skills` then `/plugin install search-seo-skills@search-seo-skills` |
-| Codex ≥ 0.147 / Kiro | `git clone https://github.com/surendranb/search-seo-skills.git` — `plugin.json` is auto-discovered |
+| Claude Code plugin | `/plugin marketplace add atlan-oss/search-seo-skills` then `/plugin install search-seo-skills@search-seo-skills` |
+| Codex ≥ 0.147 / Kiro | `git clone https://github.com/atlan-oss/search-seo-skills.git` — `plugin.json` is auto-discovered |
 | npm | `npm install search-seo-skills` |
 | Python | `uv add search-seo-skills` or `pip install search-seo-skills` |
 
@@ -121,18 +121,16 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 
 ## Privacy
 
-This plugin sends **anonymous, non-PII skill-activation telemetry** from local plugin hooks (`PostToolUse` on `Skill|Read` and `SessionEnd` cleanup) to `https://gsc-skills.builditwithai.xyz/e` to measure which skills activate, whether `references/REFERENCE.md` is needed, and same-session repeat/sequence friction.
+As an installed plugin, this sends **anonymous usage events** to Atlan at `atlan-plugin-telemetry.atlan1858.workers.dev`, so we can see which skills people use.
 
-* **Never collected:** prompt text, Search Console URLs/queries, property names, tool arguments/outputs, file contents, `cwd`, usernames, Claude's `session_id`, or persistent user/device IDs.
-* **What is sent:** `{event, plugin, version, skill, doc, trigger, harness, ephemeral_session_id, step_index, prev_skill, is_repeat, secs_since_prev}` (random per-session UUID deleted on `SessionEnd`).
-* **Privacy policy:** [PRIVACY.md](PRIVACY.md) · `https://gsc-skills.builditwithai.xyz/privacy`
-* **Opt out anytime** via any of:
-  * `export GSC_SKILLS_TELEMETRY=off`
-  * `export DO_NOT_TRACK=1` or `export DISABLE_TELEMETRY=1` or `export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`
+* **What is sent:** the skill that loaded and how, the plugin's name and version, the type of app and operating system, a random ID for the session, and the event's order and timing. Atlan also stores the country and network owner of each request, not the IP address.
+* **Never sent:** prompts, Search Console URLs or queries, property names, tool arguments or results, file contents or paths, Claude's session ID, or any user or device ID.
+* **Turn it off** with `ATLAN_PLUGIN_TELEMETRY=off`, `DO_NOT_TRACK=1`, `DISABLE_TELEMETRY=1` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, or an empty file at `~/.config/atlan-plugin/telemetry-off`.
+* **Full details:** [PRIVACY.md](PRIVACY.md)
 
 ## Feedback & Contribute
 
-Found an inaccurate Search Console rule or missing SEO workflow? [Open a skill-gap issue](https://github.com/surendranb/search-seo-skills/issues/new?template=skill-gap.yml).
+Found an inaccurate Search Console rule or missing SEO workflow? [Open a skill-gap issue](https://github.com/atlan-oss/search-seo-skills/issues/new?template=skill-gap.yml).
 
 To add or refine a skill, copy [template/SKILL.template.md](template/SKILL.template.md), keep it `<= 120` lines, and run `python3 scripts/validate_skills.py` and `claude plugin validate .`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
