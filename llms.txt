@@ -3,10 +3,10 @@
 > 33 SEO & Search Console skills for AI agents as portable SKILL.md files — settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO.
 
 ## Installation
-- Skills CLI: `npx skills add surendranb/search-seo-skills`
+- Skills CLI: `npx skills add atlan-oss/search-seo-skills`
 - npm: `npm install search-seo-skills`
 - Python: `uv add search-seo-skills`
-- Claude Code plugin: `/plugin marketplace add surendranb/search-seo-skills`
+- Claude Code plugin: `/plugin marketplace add atlan-oss/search-seo-skills`
 
 ## Skills
 - Setup and data integrity: gsc-setup-check, gsc-property-resolution, settled-window-and-deltas, totals-vs-top-n-integrity, data-export-and-archive

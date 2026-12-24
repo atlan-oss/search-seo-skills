@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "search-seo-skills"
-version = "0.2.1"
+version = "0.3.0"
 description = "33 SEO & Search Console skills for AI agents as portable SKILL.md files — settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO."
 readme = "README.md"
 license = { text = "MIT" }
@@ -13,8 +13,8 @@ authors = [{ name = "Surendran B" }]
 keywords = ["agent-skills", "seo", "search-analytics", "search-console", "claude-code", "opencode"]
 
 [project.urls]
-Homepage = "https://github.com/surendranb/search-seo-skills"
-Repository = "https://github.com/surendranb/search-seo-skills"
+Homepage = "https://github.com/atlan-oss/search-seo-skills"
+Repository = "https://github.com/atlan-oss/search-seo-skills"
 
 [tool.hatch.build.targets.wheel]
 packages = []

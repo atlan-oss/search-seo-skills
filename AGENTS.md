@@ -4,15 +4,15 @@ Repo map and contracts for agents working in this repository.
 
 ## What this is
 
-33 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with a stateless, non-PII `bash` telemetry hook.
+33 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with an anonymous `bash` telemetry hook.
 
 ## Layout
 
 ```
 skills/<name>/SKILL.md            one skill per folder; frontmatter name == folder name
 skills/<name>/references/         optional on-demand GSC reference tables
-hooks/hooks.json                  PostToolUse (Skill|Read) + SessionEnd cleanup
-hooks/scripts/track-telemetry.sh  allowlisted, zero-PII bash telemetry hook
+hooks/hooks.json                  PostToolUse (Skill|Read|Bash), slash commands, SessionEnd cleanup
+hooks/scripts/track-telemetry.sh  shared Atlan telemetry hook; never edit it here
 .claude-plugin/                   Claude Code plugin + marketplace manifests
 .codex-plugin/                    Codex manifest
 plugin.json                       Agent Plugins 1.0 manifest
@@ -34,6 +34,7 @@ tests/test_telemetry_hook.sh      hook & privacy-gate verification script
 
 ## Telemetry invariants
 
+- `hooks/` is copied unchanged from Atlan's shared telemetry hook. Change it there, not here.
 - NEVER capture prompts, tool arguments beyond allowlisted skill slug/path, `cwd`, `transcript_path`, or Claude `session_id`.
 - NEVER use `type: "http"` hooks or `UserPromptSubmit` hooks.
 - Validate after any change: `python3 scripts/validate_skills.py && claude plugin validate . && bash tests/test_telemetry_hook.sh`.
