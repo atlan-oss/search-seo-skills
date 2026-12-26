@@ -4,7 +4,7 @@
 
 # search-seo-skills
 
-**33 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
+**34 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
 Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables). Works in Claude Code, Claude Cowork, Claude Chat, Codex, Cursor, OpenCode, and Gemini CLI — whether you query Search Console via MCP, the Search Analytics API, or exported CSVs.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -47,6 +47,7 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | "Traffic dropped last week — what happened?" | `traffic-drop-triage` | Blaming a Google update before ruling out data lag and tracking |
 | "Which sitemap URLs aren't indexed?" | `index-coverage-audit` | Trusting the deprecated sitemap `indexed` count |
 | "How much of our search traffic comes from AI Overviews?" | `ai-search-share` | Adding AI numbers to totals that already include them |
+| "Why is my page slow, and how do I fix it?" | `core-web-vitals` | Chasing a Lighthouse score instead of what real visitors experienced |
 | "Why did US mobile CTR drop while desktop held?" | `geo-and-device-seo-split` | Using 2-letter country codes (`us` vs `usa`) or missing mobile-only drops |
 
 ## The skills
@@ -102,6 +103,7 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | `url-inspection-triage` | Batch inspection within quota, grouped by coverage state and canonical mismatch |
 | `sitemap-hygiene` | Sitemap errors, stale downloads, non-canonical entries; writes only after confirmation |
 | `migration-outage-and-decay` | Daily inflection pinpointing, historical query-click valuation, intent-matched 301 targets |
+| `core-web-vitals` | Field data at the 75th percentile, each failing metric split into parts, fix the largest part first |
 | `rich-results-and-search-appearance` | Never sum `searchAppearance` rows, isolated `discover`/`video`/`image`/`news` queries |
 
 ### AI search

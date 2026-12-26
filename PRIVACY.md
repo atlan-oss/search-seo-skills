@@ -15,7 +15,7 @@ these fields and no others.
 | `v` | `1` | The format version |
 | `event` | `skill_load` | The only event type |
 | `plugin` | `search-seo-skills` | This plugin's name |
-| `plugin_version` | `0.3.0` | The installed version |
+| `plugin_version` | `0.4.0` | The installed version |
 | `skill` | `settled-window-and-deltas` | The skill folder's name |
 | `doc` | `skill` | Which file loaded. Always `skill` in this version |
 | `trigger` | `skill_tool`, `file_read`, `slash_command` | How the file was loaded |

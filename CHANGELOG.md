@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (2026-12-26)
+
+- Added the `core-web-vitals` skill, for 34 in total. It works with any PageSpeed or Chrome UX Report tool, or a pasted result.
+- The directory name is now "SEO Skills: SEO Audit and Reports for Google Search Console", and the description and keywords say in plain words what the skills do. The plugin id (`search-seo-skills`) is the same.
+- Existing skills and the telemetry hook are unchanged.
+
 ## 0.3.0 (2026-12-24)
 
 - The repository moved to the atlan-oss GitHub organization. Updated the repository, homepage, support and install links.
