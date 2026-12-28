@@ -26,6 +26,11 @@ Workflow: `confirm property and exact URL` → `size the window` → `pull total
 9. **Cannibalizing URLs.** Pull `["query","page"]` filtered to the page's top 20 queries, without the page filter. List other site URLs with at least 10% of a query's impressions. Apply `keyword-cannibalization-audit` to classify.
 10. **Ranked quick wins.** List at most 7 fixes. Score each by `estimated added clicks per month`, using current impressions × a realistic CTR gain, and divide by effort (S=1, M=2, L=4). Index or canonical problems rank first, because they block everything else.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - The window length and reason are stated, with settled end date
@@ -34,6 +39,7 @@ Workflow: `confirm property and exact URL` → `size the window` → `pull total
 - URL Inspection fields are quoted as returned, with `lastCrawlTime`
 - Cannibalizing URLs are listed with their impression share
 - Quick wins are ranked by a stated score, with index problems first
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

@@ -42,12 +42,18 @@ Workflow: `get field data` → `name the failing metric` → `split it into part
 8. **Set expectations.** Page experience is one of many ranking signals and does not outweigh relevance. Put speed work first when pages fail and already rank, or when slow pages lose conversions. Use Search Console clicks to pick the templates.
 9. **Measure the change.** Confirm the fix in a lab test the same day. Field data needs 28 days to replace the old visits, so set the check date then.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Each value is labelled field or lab, page or origin, mobile or desktop
 - Every failing metric has a named element, script or interaction, or says what is needed to find it
 - Fixes are ordered by the size of the part they reduce
 - The report gives a date for the field-data check
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

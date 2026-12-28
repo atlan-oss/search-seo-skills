@@ -9,6 +9,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 errors = []
+SAVED_CHECK = "- The last line is the question about keeping the report"
+# Skills that don't end in a report, or that say in their own words how to save.
+NO_SAVED_WORK = {
+    "baseline-snapshot",
+    "data-export-and-archive",
+    "gsc-property-resolution",
+    "gsc-setup-check",
+    "saved-work",
+    "settled-window-and-deltas",
+    "totals-vs-top-n-integrity",
+}
 
 
 def err(msg: str) -> None:
@@ -28,7 +39,15 @@ def frontmatter(text: str, path: str) -> dict[str, str]:
     return fm
 
 
+def saved_work(text: str) -> str:
+    m = re.search(r"^## Saved work\n.*?(?=^## )", text, re.S | re.M)
+    return m.group(0) if m else ""
+
+
 skill_dirs = sorted(d for d in (ROOT / "skills").iterdir() if d.is_dir())
+SAVED_WORK = saved_work((ROOT / "template" / "SKILL.template.md").read_text(encoding="utf-8"))
+if not SAVED_WORK:
+    err("template/SKILL.template.md: missing section '## Saved work'")
 if not skill_dirs:
     err("no skills found under skills/")
 
@@ -52,6 +71,8 @@ for d in skill_dirs:
     for section in ["## The core rule", "## Mechanics", "## Verify", "## Do not"]:
         if section not in text:
             err(f"{rel}: missing section '{section}'")
+    if d.name not in NO_SAVED_WORK and (saved_work(text) != SAVED_WORK or SAVED_CHECK not in text):
+        err(f"{rel}: '## Saved work' and its line in Verify must be the ones in template/SKILL.template.md")
     transforms = len(re.findall(r"\*\*(Before|Neutral)[:*]", text))
     if transforms < 2:
         err(f"{rel}: needs >= 2 transform examples, found {transforms}")

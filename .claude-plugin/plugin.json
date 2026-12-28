@@ -1,8 +1,8 @@
 {
   "name": "search-seo-skills",
   "displayName": "SEO Skills: SEO Audit and Reports for Google Search Console",
-  "version": "0.4.0",
-  "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. 34 skills.",
+  "version": "0.5.0",
+  "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. 35 skills.",
   "author": {
     "name": "Surendran B",
     "url": "https://github.com/surendranb"

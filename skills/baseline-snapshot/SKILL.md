@@ -27,9 +27,9 @@ Workflow: `fix property and settled end date` → `pull the nine sections` → `
    7. Brand share: from `brandedClassification` when the property has it (data from 2026-02-21); else from the brand regex in `branded-vs-nonbranded-split`. Empty classification is "unknown", not 0%.
    8. Search appearance: `dimensions=["searchAppearance"]`. Read with `rich-results-and-search-appearance`.
    9. AI share: `generativeAi` clicks / overall clicks, only for dates from 2026-05-18. Overall already includes it; never add them.
-4. **Save the parameters.** Record: snapshot date, property, `startDate`, `endDate`, `searchType`, `dataState`, filters, brand regex, row limits, tool used. Store them in the snapshot file header.
-5. **Fixed output.** One file per snapshot: `baseline_<property>_<endDate>.md` (or `.json`), same headings each time. Tables carry the same columns so a later run diffs line by line.
-6. **Later snapshots.** Re-run with the saved parameters, changing only the dates. Report deltas section by section.
+4. **Save the parameters.** Record: snapshot date, property, `startDate`, `endDate`, `searchType`, `dataState`, filters, brand regex, row limits, tool used. Store them in the snapshot file header. If the project has `.search-seo-skills/settings.md`, take the brand regex and filters from it and say so.
+5. **Fixed output.** One file per snapshot in `.search-seo-skills/reports/` in the user's project: `<endDate>-baseline-snapshot-<property>.md`, same headings each time. Asking for a baseline is the yes to save it. Follow the `saved-work` skill for how to write it, and say where it is. Where files do not last, give it to the user as a file to download. Tables carry the same columns so a later run diffs line by line.
+6. **Later snapshots.** Look in `.search-seo-skills/reports/`, then for an older `baseline_<property>_<endDate>` file in the project. Re-run with the saved parameters, changing only the dates. Report deltas section by section.
 
 ## Verify
 

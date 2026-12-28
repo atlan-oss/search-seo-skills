@@ -27,6 +27,11 @@ Workflow: `list sitemaps` → `check status fields` → `check size limits` → 
 6. **Sample the listed URLs.** Inspect a sample per sitemap (for example 50) with the URL Inspection API, within 2,000 calls per day per property. Flag URLs with "Page with redirect", "Not found (404)", "Soft 404", "Excluded by 'noindex' tag", "Blocked by robots.txt", or a `googleCanonical` that differs from the listed URL. Report the bad share per sitemap. For large batches, use `url-inspection-triage`.
 7. **Propose, then confirm writes.** Submit and delete need Owner or Full permission; check the permission level first. Before any write, show the exact action (`submit` or `delete`), the property and the sitemap path, and wait for an explicit yes. Deleting a sitemap in Search Console does not remove the file or its URLs from Google.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Every sitemap and index child is listed with its status fields
@@ -35,6 +40,7 @@ Workflow: `list sitemaps` → `check status fields` → `check size limits` → 
 - A URL sample per sitemap was inspected, and the bad share is reported
 - No submit or delete ran without the user's explicit confirmation
 - Permission (Owner or Full) was confirmed before any write
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

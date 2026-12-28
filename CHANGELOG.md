@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (2026-12-28)
+
+- The agent can now keep a report for next time. After a complete report it asks once. On a yes, it saves the report and its settings in a `.search-seo-skills` folder in your project, and the next report uses the same settings and says so.
+- Added the `saved-work` skill, for 35 in total.
+- Usage events now also show when the page on keeping or reusing a report was opened, never what was saved. PRIVACY.md says so. `baseline-snapshot` files now go in the same folder.
+
 ## 0.4.0 (2026-12-26)
 
 - Added the `core-web-vitals` skill, for 34 in total. It works with any PageSpeed or Chrome UX Report tool, or a pasted result.

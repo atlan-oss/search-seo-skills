@@ -20,12 +20,18 @@ Workflow: `check native brandedClassification eligibility` → `handle empty/unk
 3. **Typo-inclusive fallback regex.** When using `query` filtering (`excludingRegex` / `notContains`), build a brand regex covering: (a) core brand name, (b) domain string (`example.com`, `examplecom`), (c) spaced/hyphenated variants (`all-inkl` vs `all inkl` vs `all link`), and (d) common 1-char typos. Label fallback totals as **estimates**.
 4. **Watch the `query` filter limit.** GSC's top-N `query` export truncates long-tail queries and drops anonymized queries. When summing fallback `query` rows, compare against unsegmented site totals to disclose the unattributed tail.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Branded and non-branded clicks, impressions, and CTR are reported as separate lines
 - Native `brandedClassification` empty results are never reported as 0% branded
 - Fallback regex includes domain, spacing/hyphen, and common typo variants (and labels results as estimates)
 - Unsegmented site total vs summed query total gap (anonymized/row-cap tail) is stated when using query fallback
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

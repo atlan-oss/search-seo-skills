@@ -22,12 +22,18 @@ Workflow: `pull device split with clicks, impr, ctr, position` → `pull country
 3. **Country × Page locale alignment.** Pull `dimensions=["country", "page"]` on multilingual sites (e.g., `/de/`, `/en/`, `/ar/`). If `usa` or `gbr` users click `/de/` pages—or `deu` users get `/en/`—flag `hreflang` / canonical / young-locale authority gaps rather than blaming copy quality.
 4. **Exclude low-volume country tails.** Sort by clicks + impressions and group the top 5–10 markets rather than treating 3-click countries as market trends.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Device values use `DESKTOP`/`MOBILE`/`TABLET` and country filters use 3-letter ISO alpha-3 codes (`usa`, `ind`, `deu`)
 - Mobile and desktop are compared on **both** position and CTR (not clicks share alone)
 - International sites check `country + page` alignment for hreflang or wrong-locale ranking
 - Country-level diagnoses separate established markets from newly launched locales
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 
