@@ -32,6 +32,11 @@ Workflow: `build and dedupe the URL list` → `plan the quota` → `inspect in b
 6. **Flag stale crawls.** Mark `lastCrawlTime` older than 90 days on important URLs (state the threshold). Stale crawls slow down every fix.
 7. **Report a table.** Group, URL count, share, example URLs (3 max), fix, owner. Then list the URLs per group in a file or table.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Calls stayed within 2,000 per day and 600 per minute per property
@@ -40,6 +45,7 @@ Workflow: `build and dedupe the URL list` → `plan the quota` → `inspect in b
 - Canonical mismatch is checked field by field (`googleCanonical` vs `userCanonical`)
 - The report says the results show the indexed version, not a live test
 - Each group has one fix
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

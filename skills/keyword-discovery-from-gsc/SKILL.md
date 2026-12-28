@@ -27,6 +27,11 @@ Workflow: `define topic terms and variants` → `pull query × page with regex f
 7. **Report gaps honestly.** For each term in the term set with zero impressions, write "no GSC evidence; demand unknown". Export those terms with the weak clusters as a plain list for an external keyword tool that provides search volume.
 8. **Note the gaps in the data.** Anonymized queries are dropped from query rows, and the API returns only the top rows per day on large sites. State the share of page clicks the query rows explain.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Impressions are never labeled "search volume" or "demand size"
@@ -35,6 +40,7 @@ Workflow: `define topic terms and variants` → `pull query × page with regex f
 - Each cluster names the URL that currently ranks and its position
 - Brand queries are excluded or shown in a separate group
 - The window and settled end date are stated
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

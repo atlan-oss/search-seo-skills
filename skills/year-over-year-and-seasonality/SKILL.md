@@ -28,6 +28,11 @@ Workflow: `fix settled end date` → `pull three periods` → `align weekdays an
 7. **Per page type when asked.** Run the three periods per template from `page-type-url-segmentation`. Report a template only if its `L` has data (pages that did not exist last year have no YoY).
 8. **Structure changes.** URL moves, new sections or property changes between `L` and `C` break YoY at page grain. Compare at property or template grain, or map old URLs to new.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - `C`, `P` and `L` have equal length and the dates are written out
@@ -35,6 +40,7 @@ Workflow: `fix settled end date` → `pull three periods` → `align weekdays an
 - Moving holidays were aligned on the event, with the method stated
 - Every "real change" claim shows a move against both `P` and `L`
 - Page-type rows without last-year data are marked "no YoY", not 0%
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

@@ -29,6 +29,11 @@ Workflow: `pull GSC query data` → `load paid keyword data` → `normalize and 
 8. **Read-only.** Never change bids, budgets or campaign status. Hand the test plan to the user.
 9. **No data.** If no GSC tool or export is available, run `gsc-setup-check`.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Both sides cover the same dates and country
@@ -36,6 +41,7 @@ Workflow: `pull GSC query data` → `load paid keyword data` → `normalize and 
 - Brand and non-brand appear in separate tables
 - Every "reduce spend" item is framed as a holdout test with a control and a metric
 - No ad account setting was changed
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

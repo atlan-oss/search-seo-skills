@@ -27,6 +27,11 @@ Workflow: `define the launch scope and date` → `check indexing on key URLs and
    - Months 2–6: positions start to settle; first fair comparison of trends.
 8. **Report as a tracker.** One table per check: date, URLs indexed / inspected, URLs with impressions, impressions, clicks, new queries. Add the next check date (weekly in the first 8 weeks).
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - The launch date and URL scope are stated
@@ -35,6 +40,7 @@ Workflow: `define the launch scope and date` → `check indexing on key URLs and
 - Every number from the last 3 days is labeled preliminary
 - Totals come from a `date`-only request, not from summed query rows
 - No ranking or "SEO is failing" verdict appears before week 8
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

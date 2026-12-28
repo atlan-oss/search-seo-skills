@@ -29,6 +29,11 @@ Workflow: `pull query rows` → `write the rubric` → `classify each query by m
 6. **Report share from sums.** Per intent: clicks, impressions, CTR (`sum clicks / sum impressions`), share of classified clicks and impressions. Query rows exclude anonymized queries, so state that shares cover classified rows only, and give the gap to property totals from a request with no query dimension.
 7. **Flag prompt-like queries as a separate trend.** A query is prompt-like if it has 7+ words, or is a full question. For languages without spaces (Japanese, Chinese, Thai), use question form or length in characters, and state the rule. Report their count, impressions and clicks per month, so the trend is visible. This flag is separate from intent: a prompt-like query still gets one intent label.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - The rubric was written and shown before classifying
@@ -37,6 +42,7 @@ Workflow: `pull query rows` → `write the rubric` → `classify each query by m
 - Shares are computed from summed clicks and impressions, not averaged
 - The report states the anonymized-query gap to property totals
 - Prompt-like queries are reported as their own trend, with the rule used
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

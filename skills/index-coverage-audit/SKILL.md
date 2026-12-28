@@ -32,6 +32,11 @@ Workflow: `collect sitemap URLs` → `collect URLs with impressions` → `normal
 7. **Rank by business value.** Tag each URL by template with `page-type-url-segmentation`. Fix money pages (product, pricing, category) before tag pages and archives.
 8. **Report counts and rates.** Size of each set and bucket, the sampled share per `coverageState`, and an estimated count per bucket (sample rate × bucket size), labeled as an estimate.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - All three sets were built, and their sizes are reported
@@ -40,6 +45,7 @@ Workflow: `collect sitemap URLs` → `collect URLs with impressions` → `normal
 - Inspection calls stayed within 2,000 per day per property
 - Bucket estimates from samples are labeled as estimates
 - Fixes are ranked by page template value
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

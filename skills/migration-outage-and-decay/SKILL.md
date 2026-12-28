@@ -21,12 +21,18 @@ Workflow: `pull 90-180d pre-change page+query baseline` → `pinpoint exact dail
 4. **Query-matched 301 targets.** Choose each retired URL's 301 destination from the live page whose topic satisfies its **top 3–5 historical queries**, not a generic `/blog/` or homepage redirect (Google treats mass homepage redirects as soft 404s).
 5. **Post-migration recovery tracking.** Compare equal-day settled post-cutover windows against pre-migration same-day baselines, segmented by `old domain/path` vs `new domain/path`.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - Exact inflection date is identified from daily `date` series (not guessed from monthly summaries)
 - Retired/404 URLs are ranked by historical clicks and impressions, not count of URLs
 - Proposed 301 destinations match the retired URL's top historical queries (avoiding mass homepage redirects)
 - Pre/post migration comparisons use equal-length settled windows
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

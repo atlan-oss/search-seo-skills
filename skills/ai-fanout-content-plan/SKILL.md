@@ -31,6 +31,11 @@ Workflow: `pull query + page for the target page` → `keep mid-position and lon
 8. **Prioritize** by summed cluster impressions, then by position closeness to the top 3.
 9. **No data.** If no GSC tool or export is available, run `gsc-setup-check`.
 
+## Saved work
+
+- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
+- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
+
 ## Verify
 
 - The output states that fan-out questions are inferred from real queries, not observed
@@ -38,6 +43,7 @@ Workflow: `pull query + page for the target page` → `keep mid-position and lon
 - Every sub-question maps to an H2, an FAQ entry, or another existing page
 - No recommendation creates a new page for a single question
 - Branded queries are excluded and the impression floor is stated
+- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 
