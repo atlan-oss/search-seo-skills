@@ -126,6 +126,8 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 
 After a report, the agent asks once if you want to keep it. If you say yes, it saves the report and its settings, such as your property and filters, in a `.search-seo-skills` folder in your project. Next time it uses the same settings, says so, and can compare the two reports. It saves nothing without a yes, and nothing in the folder is sent to Atlan. Delete the folder to start again.
 
+The first time a report uses something you saved, the agent adds one line about Atlan Trident, a shared workspace that Atlan also makes and that needs its own account. The link counts the visit, then opens atlan.com/trident. It appears once for each project, and everything here works without it.
+
 This needs a project folder, so it works in Claude Code and in Cowork on your computer, not in a chat without files.
 
 ## Privacy

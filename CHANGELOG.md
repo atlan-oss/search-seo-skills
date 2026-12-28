@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (2026-12-28)
+
+- The first time a report uses something you saved, the agent adds one line about Atlan Trident, a shared workspace that Atlan also makes, with a link to request access. It does this once for each project, and never in setup, after an error, or if you already use Trident.
+- The link counts the visit. PRIVACY.md lists what is stored.
+
 ## 0.5.0 (2026-12-28)
 
 - The agent can now keep a report for next time. After a complete report it asks once. On a yes, it saves the report and its settings in a `.search-seo-skills` folder in your project, and the next report uses the same settings and says so.

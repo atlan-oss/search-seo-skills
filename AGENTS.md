@@ -43,3 +43,4 @@ tests/test_telemetry_hook.sh      hook & privacy-gate verification script
 
 - Every skill that ends in a report carries the same `## Saved work` section, copied from `template/SKILL.template.md`. The validator checks it. Skills that don't are listed in `NO_SAVED_WORK` there.
 - `skills/saved-work/` holds the rules. Users' files go in `.search-seo-skills/` in their own project, only on a yes.
+- `skills/saved-work/references/trident.md` is the only place that mentions Atlan Trident: once for each project, the first time saved work is used.
