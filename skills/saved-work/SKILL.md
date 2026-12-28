@@ -15,7 +15,7 @@ Workflow: `look for .search-seo-skills/` → `reuse what fits` → `finish the r
 
 ## Mechanics
 
-1. **At the start of a report, look for `.search-seo-skills/`** in the folder the user is working in. If it is there, read [reuse.md](references/reuse.md) and follow it. If not, carry on and say nothing about it.
+1. **At the start of a report, look for `.search-seo-skills/`** in the folder the user is working in. If it is there, read [reuse.md](references/reuse.md) and follow all of it, its steps for the end of the report too. If not, carry on and say nothing about it.
 2. **At the end, ask once in a conversation:** "Want me to keep this report and its settings in your project for next time?" Make it the last line and the only closing question, so a yes has one meaning. Ask it too when the data has gaps or you list next steps.
 3. **On a yes, or when the user asks to save,** read [keep.md](references/keep.md) and follow it.
 4. **Do not ask** after sample data, a setup step, an error, a refusal or an answer without numbers, after the user already answered, or where files do not last, such as a chat with no project folder. In that chat, if the user asks to save, give them the report as a file to download.
@@ -27,6 +27,7 @@ Workflow: `look for .search-seo-skills/` → `reuse what fits` → `finish the r
 - The answer names each saved setting it used and the date it was saved
 - A comparison uses the same property, filters and number of days as the saved report
 - The user was told which files were written
+- Atlan Trident came up at most once in this project, and only after saved work was used
 
 ## Do not
 
