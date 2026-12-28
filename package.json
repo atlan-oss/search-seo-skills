@@ -1,7 +1,7 @@
 {
   "name": "search-seo-skills",
-  "version": "0.3.0",
-  "description": "33 SEO & Search Console skills for AI agents as portable SKILL.md files \u2014 settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO.",
+  "version": "0.4.0",
+  "description": "34 SEO & Search Console skills for AI agents as portable SKILL.md files \u2014 settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO.",
   "license": "MIT",
   "repository": {
     "type": "git",

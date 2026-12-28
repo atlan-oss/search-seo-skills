@@ -1,6 +1,6 @@
 # search-seo-skills
 
-> 33 SEO & Search Console skills for AI agents as portable SKILL.md files — settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO.
+> 34 SEO & Search Console skills for AI agents as portable SKILL.md files — settled reporting, drop triage, CTR wins, indexing audits, AI-search share, migrations, and international SEO.
 
 ## Installation
 - Skills CLI: `npx skills add atlan-oss/search-seo-skills`
@@ -13,6 +13,6 @@
 - Reporting and diagnosis: baseline-snapshot, year-over-year-and-seasonality, traffic-drop-triage, stakeholder-seo-report
 - Opportunity: striking-distance-and-ctr-bleed, page-deep-dive, keyword-discovery-from-gsc, content-decay-and-refresh, title-meta-rewrite, page-copy-and-h1-alignment, internal-link-opportunities, new-site-launch-tracking
 - Segments: branded-vs-nonbranded-split, query-intent-classification, page-type-url-segmentation, geo-and-device-seo-split, international-and-hreflang, keyword-cannibalization-audit
-- Indexing and technical: index-coverage-audit, url-inspection-triage, sitemap-hygiene, migration-outage-and-decay, rich-results-and-search-appearance
+- Indexing and technical: index-coverage-audit, url-inspection-triage, sitemap-hygiene, migration-outage-and-decay, core-web-vitals, rich-results-and-search-appearance
 - AI search: ai-search-share, ai-fanout-content-plan
 - Cross-channel: seo-ppc-overlap, landing-page-value, keyword-list-export
