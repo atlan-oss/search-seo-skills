@@ -9,6 +9,12 @@ Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+## Watch the demo
+
+[![Video: Claude compares brand searches in a country where ads ran with one where they didn't](assets/demo-video.jpg)](https://youtu.be/C5LdH9IqosE)
+
+A 4-minute example: are your ads working when few people click them? Claude splits brand searches from the rest and compares the country where the ads ran with one where they didn't. The presenter and voice are AI-generated, the company and its numbers are made up, and the screens are recreated. The video reads Search Console through Atlan, which needs an account. The skills also work with the Search Console tool you already use.
+
 ## Install
 
 ```bash
