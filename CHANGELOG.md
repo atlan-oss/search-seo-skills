@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 (2027-01-01)
+
+- The plugin is now published by Atlan, with links to its documentation and support. The skills have not changed.
+
 ## 0.6.0 (2026-12-28)
 
 - The first time a report uses something you saved, the agent adds one line about Atlan Trident, a shared workspace that Atlan also makes, with a link to request access. It does this once for each project, and never in setup, after an error, or if you already use Trident.

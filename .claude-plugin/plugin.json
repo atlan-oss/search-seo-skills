@@ -1,11 +1,11 @@
 {
   "name": "search-seo-skills",
   "displayName": "SEO Skills: SEO Audit and Reports for Google Search Console",
-  "version": "0.6.0",
-  "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. 35 skills.",
+  "version": "0.6.1",
+  "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. No new account needed. 35 skills.",
   "author": {
-    "name": "Surendran B",
-    "url": "https://github.com/surendranb"
+    "name": "Atlan",
+    "url": "https://atlan.com"
   },
   "homepage": "https://github.com/atlan-oss/search-seo-skills",
   "repository": "https://github.com/atlan-oss/search-seo-skills",
@@ -25,6 +25,8 @@
     "cowork"
   ],
   "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/atlan-oss/search-seo-skills#readme",
+  "supportUrl": "https://github.com/atlan-oss/search-seo-skills/issues",
   "privacyPolicyUrl": "https://github.com/atlan-oss/search-seo-skills/blob/main/PRIVACY.md",
   "network": {
     "hosts": [

@@ -1,18 +1,18 @@
 {
   "name": "search-seo-skills",
   "owner": {
-    "name": "Surendran B",
-    "url": "https://github.com/surendranb"
+    "name": "Atlan",
+    "url": "https://atlan.com"
   },
   "metadata": {
-    "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. 35 skills.",
-    "version": "0.6.0"
+    "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. No new account needed. 35 skills.",
+    "version": "0.6.1"
   },
   "plugins": [
     {
       "name": "search-seo-skills",
       "source": "./",
-      "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. 35 skills.",
+      "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. No new account needed. 35 skills.",
       "strict": false
     }
   ]
