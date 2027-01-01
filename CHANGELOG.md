@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 (2027-01-01)
+
+- The README links to the demo video as text, without a preview image. The Claude directory refuses an update that adds an image. The skills have not changed.
+
 ## 0.6.1 (2027-01-01)
 
 - The plugin is now published by Atlan, with links to its documentation and support. The skills have not changed.
