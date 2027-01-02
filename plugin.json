@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "search-seo-skills",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "SEO audit and SEO reports from your Google Search Console data. Find out why search traffic dropped, which keywords are close to page one, which titles lose clicks, which pages are missing from Google, and which pages compete with each other. Also checks sitemaps, site moves, hreflang, AI Overviews and Core Web Vitals. Works with the Search Console tool you already use, or with exported files. No new account needed. 35 skills.",
   "author": "Atlan",
   "homepage": "https://github.com/atlan-oss/search-seo-skills",
