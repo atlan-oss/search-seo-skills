@@ -7,7 +7,7 @@ the plugin people use. They hold no prompt, no Search Console data and no user i
 
 The plugin runs [one script](hooks/scripts/track-telemetry.sh) after Claude uses its
 Skill, Read or Bash tool, and when you type a slash command. The script sends an event
-only when one of this plugin's skills or reference pages was loaded. Each event has
+only when one of this plugin's skills was loaded. Each event has
 these fields and no others.
 
 | Field | Example | Meaning |
@@ -15,9 +15,9 @@ these fields and no others.
 | `v` | `1` | The format version |
 | `event` | `skill_load` | The only event type |
 | `plugin` | `search-seo-skills` | This plugin's name |
-| `plugin_version` | `0.6.2` | The installed version |
+| `plugin_version` | `0.6.3` | The installed version |
 | `skill` | `settled-window-and-deltas` | The skill folder's name |
-| `doc` | `skill`, `keep`, `reuse`, `trident` | Which file loaded: the skill, or one of the pages that say how to keep a report, how to reuse one and when to mention Atlan Trident |
+| `doc` | `skill` | Which file loaded. Always `skill` in this version |
 | `trigger` | `skill_tool`, `file_read`, `slash_command` | How the file was loaded |
 | `harness` | `claude-code`, `cowork` | A coarse label for the app |
 | `os` | `macos`, `linux`, `windows` | A coarse label for the operating system |
@@ -42,13 +42,6 @@ days, and then the script removes it.
 The file's name contains part of a SHA-256 hash of Claude's session ID. The hash has no
 added secret. Someone who already holds a session ID and can read your temporary folder
 could match the two. The session ID and the hash never leave your computer.
-
-## Reports you choose to keep
-
-If you say yes, Claude saves a report and its settings in a `.search-seo-skills` folder in your own project.
-Those files stay there. Nothing in them is sent to Atlan. The usage events can show that the page
-on keeping or reusing a report was opened, never what was saved. Claude also adds one dated line to the
-settings file when it has mentioned Atlan Trident, so that it does so only once. Delete the folder to remove them.
 
 ## What the plugin never sends
 
@@ -76,23 +69,6 @@ Cloudflare gives the Worker the last three. The Worker does not store your IP ad
 The network owner can be the name of an employer, when a request comes from a company's
 own network. Atlan uses it to see which organisations use the plugin. Atlan may contact
 an organisation about Atlan products.
-
-## The Atlan Trident link
-
-The first time a report uses something you saved, the skill can show a link to Atlan Trident. The link passes through the same Worker,
-which counts the click and then sends your browser to Atlan's website. For each click,
-Atlan stores these values and no others:
-
-- the plugin's name,
-- the link's position in the skill,
-- a client class of `browser`, `bot` or `other`,
-- the server's time, the country, the network number and the network owner.
-
-The Worker works out the client class from the request's User-Agent header. It does not
-store that header or your IP address.
-
-The Worker adds tags to the address it sends your browser to. They name this plugin and
-the link's position, so Atlan can count how many Trident access requests came from it.
 
 ## Retention
 

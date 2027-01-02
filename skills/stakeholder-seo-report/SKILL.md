@@ -26,11 +26,6 @@ Workflow: `confirm audience and period` → `pull settled totals and drivers` �
 9. **Output format.** Default to an HTML page or a doc. Structure: summary (3 lines) → headline numbers → what changed and why → actions → appendix tables. Every table or chart carries a one-line takeaway above it.
 10. **Plain words.** Write "people who clicked from Google" once, then "clicks". Define "impressions" and "average position" in one line each in the appendix.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - The first 3 lines state the result, the main cause, and the top action
@@ -39,7 +34,6 @@ Workflow: `confirm audience and period` → `pull settled totals and drivers` �
 - No table appears without a takeaway sentence
 - Preliminary days are labeled and excluded from headline deltas
 - Each action has an owner, a date, and a success metric
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

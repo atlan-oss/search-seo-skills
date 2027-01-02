@@ -26,11 +26,6 @@ Workflow: `select pages` → `pull query census per page` → `extract protected
 9. **Control group.** Hold back 10–20% of eligible pages with similar impressions and position. Do not change them.
 10. **Measure.** Compare `[T0+3 .. T0+30]` with `[T0−28 .. T0−1]` once settled (`settled-window-and-deltas`). Success = treated pages' CTR change minus control pages' CTR change, at similar position. Flag any page whose protected queries lost more than 20% of clicks, and revert it.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Every new title contains all protected terms for its page
@@ -39,7 +34,6 @@ Workflow: `select pages` → `pull query census per page` → `extract protected
 - A control group exists and its change is subtracted from the result
 - Results use settled windows, starting at least 3 days after release
 - Pages with lost protected-query clicks are listed for revert
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

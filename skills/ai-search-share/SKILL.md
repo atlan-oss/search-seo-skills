@@ -29,11 +29,6 @@ Workflow: `check the date range starts on or after 2026-05-18` → `pull overall
 9. **Query-level follow-up.** For queries on an exposed page, use the overall scope and `striking-distance-and-ctr-bleed` (Band A). Say that those queries are not AI-specific.
 10. **No data.** If no GSC tool or export is available, run `gsc-setup-check`.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Every window starts on or after 2026-05-18
@@ -41,7 +36,6 @@ Workflow: `check the date range starts on or after 2026-05-18` → `pull overall
 - No AI query list, AI position, AI brand split or Discover device split appears
 - Exposed pages pass a stated impression floor and show absolute AI impressions
 - CTR links to AI exposure are labeled Hypothesis with a named test
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

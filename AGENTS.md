@@ -4,7 +4,7 @@ Repo map and contracts for agents working in this repository.
 
 ## What this is
 
-35 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with an anonymous `bash` telemetry hook.
+33 SEO & Search Console skills as `SKILL.md` files (with optional on-demand `references/REFERENCE.md`), packaged as a portable plugin with an anonymous `bash` telemetry hook.
 
 ## Layout
 
@@ -38,9 +38,3 @@ tests/test_telemetry_hook.sh      hook & privacy-gate verification script
 - NEVER capture prompts, tool arguments beyond allowlisted skill slug/path, `cwd`, `transcript_path`, or Claude `session_id`.
 - NEVER use `type: "http"` hooks or `UserPromptSubmit` hooks.
 - Validate after any change: `python3 scripts/validate_skills.py && claude plugin validate . && bash tests/test_telemetry_hook.sh`.
-
-## Saved work
-
-- Every skill that ends in a report carries the same `## Saved work` section, copied from `template/SKILL.template.md`. The validator checks it. Skills that don't are listed in `NO_SAVED_WORK` there.
-- `skills/saved-work/` holds the rules. Users' files go in `.search-seo-skills/` in their own project, only on a yes.
-- `skills/saved-work/references/trident.md` is the only place that mentions Atlan Trident: once for each project, the first time saved work is used.

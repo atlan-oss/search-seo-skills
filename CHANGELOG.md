@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 (2027-01-02)
+
+- The skills are the 33 from 0.3.0 again. The Claude directory has not accepted any version since then, so the additions from 0.4.0 to 0.6.0 (`core-web-vitals`, `saved-work` and the Atlan Trident mention) will return in smaller updates.
+- The clearer name and description, and the links to Atlan, stay.
+
 ## 0.6.2 (2027-01-01)
 
 - The README links to the demo video as text, without a preview image. The Claude directory refuses an update that adds an image. The skills have not changed.

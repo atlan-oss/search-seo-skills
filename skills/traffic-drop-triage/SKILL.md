@@ -26,11 +26,6 @@ Workflow: `confirm the drop on settled data` → `walk the eight steps in order`
 8. **SERP or AI Overview change.** Impressions held, average position held, CTR fell: the result page changed. Check the `generativeAi` share (data from 2026-05-18; overall already includes it) and `searchAppearance` mix (`rich-results-and-search-appearance`). For top-3 rows with low CTR, use `striking-distance-and-ctr-bleed`.
 9. **Size the explanation.** For each cause found, state how many of the lost clicks it explains. Keep walking until the named causes cover most of the loss, or say what share remains unexplained.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - The drop was confirmed on settled, equal-length, weekday-aligned windows
@@ -38,7 +33,6 @@ Workflow: `confirm the drop on settled data` → `walk the eight steps in order`
 - The lost clicks were located by template, query set, device and country
 - Any update claim names the dashboard dates and shows a position change
 - The report states how much of the loss each cause explains
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

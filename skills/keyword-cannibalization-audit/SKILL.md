@@ -23,18 +23,12 @@ Workflow: `pull dimensions=["query","page"]` → `group by query` → `normalize
    - *True content cannibalization* (two blog posts targeting the identical query) → **301-consolidate** the weaker post into the stronger URL (preserving unique queries/sections) or re-angle one post to a distinct modifier.
 4. **Confirm flip-flopping over time.** For top suspects, pull `[date, page]` filtered to that `query` to see if Google alternates which URL ranks week by week.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Analysis uses paired `dimensions=["query", "page"]` data
 - Secondary URLs below trivial impression thresholds (`<5%` share) are filtered out
 - Technical URL variants (trailing slash, `?param`, `http/https`) are separated from editorial content overlap
 - Each flagged query names the primary winner URL, competing URL(s), impression/click split, and specific remediation
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

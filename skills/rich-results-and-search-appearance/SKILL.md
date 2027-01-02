@@ -20,18 +20,12 @@ Workflow: `pull unsegmented Web totals` → `slice searchAppearance separately (
 3. **Diagnosing appearance-driven spikes/drops.** When CTR jumps or drops suddenly without rank changes, pull `dimensions=["date", "searchAppearance"]` over ±14 days around the inflection date to spot rich-result gain/loss (e.g., FAQ/Review snippet deprecation or Merchant listing gain).
 4. **Isolate Discover, Image, Video, and News.** Never infer Google Discover traffic from GA4 `Direct` or Android referrals. Query GSC explicitly with `search_type="discover"`, `"video"`, `"image"`, or `"news"` (note: Discover does not support `query` dimension).
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - `searchAppearance` rows are never summed into a combined "total impressions" or "total clicks"
 - Rich-result shares are expressed relative to unsegmented `type="web"` site/page totals
 - Discover, Video, Image, and News are queried via explicit `search_type` rather than inferred from Web Search or GA4
 - Any `searchAppearance` compatibility limits (e.g., Discover has no `query` dimension) are respected
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

@@ -22,18 +22,12 @@ Workflow: `pull all queries for exact target page` → `rank by clicks & impress
    - Avoid stuffing 5 unrelated keywords into the `<title>`.
 4. **Pre/post title-edit guard.** Before shipping a title/H1 change, save the exact 28-day/90-day query baseline (`clicks`, `impressions`, `ctr`, `position`) ending on the edit date (`T0`). Re-diff `[T0+3 .. T0+30]` vs `[T0-28 .. T0-1]` at the query level to catch unintended keyword losses early.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Exact target URL's full query list (not site-wide averages) was pulled over ≥28–90 days
 - Existing top click-driving terms (covering ≥80% of current clicks) are explicitly preserved in the proposed title/H1
 - Secondary/question queries are routed to H2/FAQ sections rather than title stuffing
 - Pre-edit baseline metrics are recorded if an edit is about to ship
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

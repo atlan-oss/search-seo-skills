@@ -24,11 +24,6 @@ Workflow: `pull GSC page clicks` → `pull analytics organic landing-page conver
 7. **Label confidence.** Attribution in analytics is a model, so value per click is an estimate. Say which attribution model the analytics tool used.
 8. **No data.** If no GSC tool or export is available, run `gsc-setup-check`. If no analytics data is available, ask the user for a landing-page export.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Both sources cover the same dates and time zone
@@ -36,7 +31,6 @@ Workflow: `pull GSC page clicks` → `pull analytics organic landing-page conver
 - The output explains that GSC clicks are not analytics sessions
 - Value per click uses GSC clicks as the denominator and passes a stated floor
 - The opportunity list is ranked by estimated value, not clicks
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

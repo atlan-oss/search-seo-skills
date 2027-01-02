@@ -23,18 +23,12 @@ Workflow: `pull query + page over ≥28 settled days` → `apply impression floo
 3. **Separate branded queries before scoring CTR.** Branded #1 queries naturally earn 25–60% CTR and hide non-brand CTR bleed in blended averages.
 4. **Compute upside conservatively.** Estimate click potential using realistic band benchmarks (e.g., lifting position 12 → 5 adds ~3–5% CTR on current impressions), not 100% click capture.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Queries are filtered by a stated minimum impression floor
 - Branded queries are separated from non-branded opportunity lists
 - Recommendations differ cleanly between Band A (CTR bleed at pos 1–3), Band B (pos 4–10), and Band C (striking distance pos 11–20)
 - Exact `(query, page)` pairs are shown so actions target the ranking URL
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

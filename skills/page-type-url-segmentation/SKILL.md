@@ -20,18 +20,12 @@ Workflow: `pull unsegmented site/filter totals first` → `inspect URL structure
 3. **Bucket-level metrics.** Compute `page_count_with_impressions`, `clicks`, `impressions`, `CTR`, and `clicks / active_page` per template. Comparing 400 thin local pages against 20 pillar blog posts by raw clicks hides per-page efficiency.
 4. **Zero-row page diagnosis.** When many known URLs show 0 GSC rows, separate three causes before guessing: (a) **crawl/indexation** (inspect sample URLs for `Crawled - currently not indexed` or canonical mismatch), (b) **zero demand** (no impressions exist), or (c) **property-scope mismatch** (`https://www.` vs `https://` vs `sc-domain:`).
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Sitewide or template totals come from an unsegmented query (not summed from top-N `query` rows)
 - URL template buckets match actual observed site paths (`PDP`, `blog`, `local`, `docs`, etc.)
 - Detail export coverage `%` (`summed_detail_clicks / unsegmented_total_clicks`) is stated when using `row_limit`
 - Zero-row URLs distinguish crawl/canonical issues from low search demand or property mismatch
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

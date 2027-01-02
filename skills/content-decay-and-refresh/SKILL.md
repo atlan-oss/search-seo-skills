@@ -32,11 +32,6 @@ Workflow: `pull 16 months of page × date` → `find each page's peak window` �
    - **Leave:** loss is mostly demand, or recoverable clicks are below the floor. Note it and move on.
 8. **Track.** Record the refresh date `T0`. Compare `[T0+14 .. T0+42]` with the 28 days before `T0`, both settled.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Each page is compared with its own peak window of equal length
@@ -44,7 +39,6 @@ Workflow: `pull 16 months of page × date` → `find each page's peak window` �
 - Demand loss is never counted as recoverable
 - Seasonal peaks are checked against the same period last year
 - Each page has one decision: refresh, consolidate, or leave
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 

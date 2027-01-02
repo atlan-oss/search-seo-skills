@@ -4,16 +4,10 @@
 
 # search-seo-skills
 
-**35 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
+**33 SEO & Search Console skills for AI agents — settled-window reporting, CTR wins, and ranking protection.**
 Plain `SKILL.md` files (with on-demand `references/REFERENCE.md` lookup tables). Works in Claude Code, Claude Cowork, Claude Chat, Codex, Cursor, OpenCode, and Gemini CLI — whether you query Search Console via MCP, the Search Analytics API, or exported CSVs.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-## Watch the demo
-
-**[Watch the video: Claude compares brand searches in a country where ads ran with one where they didn't](https://youtu.be/C5LdH9IqosE)**
-
-A 4-minute example: are your ads working when few people click them? Claude splits brand searches from the rest and compares the country where the ads ran with one where they didn't. The presenter and voice are AI-generated, the company and its numbers are made up, and the screens are recreated. The video reads Search Console through Atlan, which needs an account. The skills also work with the Search Console tool you already use.
 
 ## Install
 
@@ -53,7 +47,6 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | "Traffic dropped last week — what happened?" | `traffic-drop-triage` | Blaming a Google update before ruling out data lag and tracking |
 | "Which sitemap URLs aren't indexed?" | `index-coverage-audit` | Trusting the deprecated sitemap `indexed` count |
 | "How much of our search traffic comes from AI Overviews?" | `ai-search-share` | Adding AI numbers to totals that already include them |
-| "Why is my page slow, and how do I fix it?" | `core-web-vitals` | Chasing a Lighthouse score instead of what real visitors experienced |
 | "Why did US mobile CTR drop while desktop held?" | `geo-and-device-seo-split` | Using 2-letter country codes (`us` vs `usa`) or missing mobile-only drops |
 
 ## The skills
@@ -76,7 +69,6 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | `year-over-year-and-seasonality` | Current vs previous vs last year, 364-day alignment, moving holidays |
 | `traffic-drop-triage` | Decision tree from data lag to ranking updates to SERP changes |
 | `stakeholder-seo-report` | Answer-first weekly/monthly report with actions and owners |
-| `saved-work` | Reports and settings kept only on a yes, reused with a note, compared like for like |
 
 ### Opportunity
 
@@ -110,7 +102,6 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | `url-inspection-triage` | Batch inspection within quota, grouped by coverage state and canonical mismatch |
 | `sitemap-hygiene` | Sitemap errors, stale downloads, non-canonical entries; writes only after confirmation |
 | `migration-outage-and-decay` | Daily inflection pinpointing, historical query-click valuation, intent-matched 301 targets |
-| `core-web-vitals` | Field data at the 75th percentile, each failing metric split into parts, fix the largest part first |
 | `rich-results-and-search-appearance` | Never sum `searchAppearance` rows, isolated `discover`/`video`/`image`/`news` queries |
 
 ### AI search
@@ -128,19 +119,11 @@ Ask a real Search Console or SEO question. The matching skill enforces settled-w
 | `landing-page-value` | GSC clicks joined to analytics conversions to rank SEO work by value |
 | `keyword-list-export` | Clean, deduplicated keyword lists for third-party volume and difficulty tools |
 
-## Keep a report for next time
-
-After a report, the agent asks once if you want to keep it. If you say yes, it saves the report and its settings, such as your property and filters, in a `.search-seo-skills` folder in your project. Next time it uses the same settings, says so, and can compare the two reports. It saves nothing without a yes, and nothing in the folder is sent to Atlan. Delete the folder to start again.
-
-The first time a report uses something you saved, the agent adds one line about Atlan Trident, a shared workspace that Atlan also makes and that needs its own account. The link counts the visit, then opens atlan.com/trident. It appears once for each project, and everything here works without it.
-
-This needs a project folder, so it works in Claude Code and in Cowork on your computer, not in a chat without files.
-
 ## Privacy
 
 As an installed plugin, this sends **anonymous usage events** to Atlan at `atlan-plugin-telemetry.atlan1858.workers.dev`, so we can see which skills people use.
 
-* **What is sent:** the skill or reference page that loaded and how, the plugin's name and version, the type of app and operating system, a random ID for the session, and the event's order and timing. Atlan also stores the country and network owner of each request, not the IP address.
+* **What is sent:** the skill that loaded and how, the plugin's name and version, the type of app and operating system, a random ID for the session, and the event's order and timing. Atlan also stores the country and network owner of each request, not the IP address.
 * **Never sent:** prompts, Search Console URLs or queries, property names, tool arguments or results, file contents or paths, Claude's session ID, or any user or device ID.
 * **Turn it off** with `ATLAN_PLUGIN_TELEMETRY=off`, `DO_NOT_TRACK=1`, `DISABLE_TELEMETRY=1` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, or an empty file at `~/.config/atlan-plugin/telemetry-off`.
 * **Full details:** [PRIVACY.md](PRIVACY.md)

@@ -27,11 +27,6 @@ Workflow: `map locale versions of each page` → `pull country × page` → `fin
    - Target version "Crawled - currently not indexed" → weak or thin locale page; add internal links from that locale.
 8. **Account for age.** A locale launched 2 months ago is not a fair peer to a 5-year-old one. State each version's launch date when known.
 
-## Saved work
-
-- **Before pulling data:** if the project folder has `.search-seo-skills/`, use the `saved-work` skill to reuse its settings and compare with the last report.
-- **After an answer with numbers from the user's data:** make this the last line, once in a conversation. Ask it too when the data has gaps or you list next steps: "Want me to keep this report and its settings in your project for next time?" Save only on a yes, with `saved-work`. Skip the question where files do not last.
-
 ## Verify
 
 - Each page's locale versions are mapped with their target countries
@@ -39,7 +34,6 @@ Workflow: `map locale versions of each page` → `pull country × page` → `fin
 - Leak share is computed per country above a stated impression floor
 - `googleCanonical` vs `userCanonical` was checked for the top leaking versions
 - Each leak maps to one fix type
-- The last line is the question about keeping the report, unless it was already asked or files do not last
 
 ## Do not
 
